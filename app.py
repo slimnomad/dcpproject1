@@ -1,4 +1,18 @@
+import sqlite3
 import tkinter as tk
+from pathlib import Path
+
+folder = Path(__file__).resolve().parent
+db = sqlite3.connect(folder / "car_counts.sqlite3")
+db.execute("""CREATE TABLE IF NOT EXISTS records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    time TEXT NOT NULL,
+    destination TEXT NOT NULL CHECK (destination IN ('Lidl', 'Centra')),
+    cars INTEGER NOT NULL CHECK (typeof(cars) = 'integer' AND cars >= 0),
+    notes TEXT NOT NULL DEFAULT '',
+    mood TEXT NOT NULL DEFAULT ''
+)""")
 
 window = tk.Tk()
 window.title("Lidl and Centra Walks")
