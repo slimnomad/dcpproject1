@@ -25,4 +25,16 @@ for number, name in enumerate(names):
     box.grid(row=1, column=number)
     boxes.append(box)
 
+def get_texts():
+    return [box.get() for box in boxes]
+
+def add_walk():
+    db.execute(
+        "INSERT INTO records (date, time, destination, cars, notes, mood) VALUES (?, ?, ?, ?, ?, ?)",
+        get_texts(),
+    )
+    db.commit()
+
+tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
+
 window.mainloop()
