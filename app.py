@@ -25,6 +25,14 @@ for number, name in enumerate(names):
     box.grid(row=1, column=number)
     boxes.append(box)
 
+walk_list = tk.Listbox(window, width=80, height=10, exportselection=False)
+walk_list.grid(row=4, column=0, columnspan=6, sticky="ew")
+
+def show_walks():
+    walk_list.delete(0, "end")
+    for row in db.execute("SELECT * FROM records ORDER BY date DESC, time DESC"):
+        walk_list.insert("end", " | ".join(str(value) for value in row[1:]))
+
 def get_texts():
     return [box.get() for box in boxes]
 
@@ -34,7 +42,9 @@ def add_walk():
         get_texts(),
     )
     db.commit()
+    show_walks()
 
 tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
 
+show_walks()
 window.mainloop()
