@@ -25,13 +25,27 @@ for number, name in enumerate(names):
     box.grid(row=1, column=number)
     boxes.append(box)
 
-walk_list = tk.Listbox(window, width=80, height=10, exportselection=False)
+column_widths = [12, 7, 13, 6, 25, 8]
+list_font = ("Courier", 13)
+
+
+def make_line(items):
+    line = ""
+    for item, width in zip(items, column_widths):
+        text = str(item)[: width - 1]
+        line = line + text.ljust(width)
+    return line
+
+
+tk.Label(window, text=make_line(names), font=list_font, anchor="w").grid(row=3, column=0, columnspan=6, sticky="w")
+
+walk_list = tk.Listbox(window, width=80, height=10, font=list_font, exportselection=False)
 walk_list.grid(row=4, column=0, columnspan=6, sticky="ew")
 
 def show_walks():
     walk_list.delete(0, "end")
     for row in db.execute("SELECT * FROM records ORDER BY date DESC, time DESC"):
-        walk_list.insert("end", " | ".join(str(value) for value in row[1:]))
+        walk_list.insert("end", make_line(row[1:]))
 
 def get_texts():
     return [box.get() for box in boxes]
