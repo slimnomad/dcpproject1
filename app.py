@@ -42,13 +42,28 @@ tk.Label(window, text=make_line(names), font=list_font, anchor="w").grid(row=3, 
 walk_list = tk.Listbox(window, width=80, height=10, font=list_font, exportselection=False)
 walk_list.grid(row=4, column=0, columnspan=6, sticky="ew")
 
+ids = []
+
 def show_walks():
     walk_list.delete(0, "end")
+    ids.clear()
     for row in db.execute("SELECT * FROM records ORDER BY date DESC, time DESC"):
+        ids.append(row[0])
         walk_list.insert("end", make_line(row[1:]))
 
 def get_texts():
     return [box.get() for box in boxes]
+
+def set_texts(texts):
+    for box, text in zip(boxes, texts):
+        box.delete(0, "end")
+        box.insert(0, text)
+
+def picked_id():
+    picked = walk_list.curselection()
+    if picked:
+        return ids[picked[0]]
+    return None
 
 def add_walk():
     db.execute(
@@ -58,7 +73,15 @@ def add_walk():
     db.commit()
     show_walks()
 
+def pick_walk(event):
+    walk_id = picked_id()
+    if walk_id is not None:
+        row = db.execute("SELECT * FROM records WHERE id=?", [walk_id]).fetchone()
+        set_texts(row[1:])
+
 tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
+
+walk_list.bind("<<ListboxSelect>>", pick_walk)
 
 show_walks()
 window.mainloop()
