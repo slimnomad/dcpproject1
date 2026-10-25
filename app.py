@@ -73,6 +73,17 @@ def add_walk():
     db.commit()
     show_walks()
 
+def edit_walk():
+    walk_id = picked_id()
+    if walk_id is None:
+        return
+    db.execute(
+        "UPDATE records SET date=?, time=?, destination=?, cars=?, notes=?, mood=? WHERE id=?",
+        get_texts() + [walk_id],
+    )
+    db.commit()
+    show_walks()
+
 def pick_walk(event):
     walk_id = picked_id()
     if walk_id is not None:
@@ -80,6 +91,7 @@ def pick_walk(event):
         set_texts(row[1:])
 
 tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
+tk.Button(window, text="Edit", command=edit_walk).grid(row=2, column=1)
 
 walk_list.bind("<<ListboxSelect>>", pick_walk)
 
