@@ -1,5 +1,6 @@
 import sqlite3
 import tkinter as tk
+from datetime import datetime
 from pathlib import Path
 
 folder = Path(__file__).resolve().parent
@@ -92,6 +93,11 @@ def delete_walk():
     db.commit()
     show_walks()
 
+def clear_boxes():
+    walk_list.selection_clear(0, "end")
+    now = datetime.now()
+    set_texts([now.strftime("%Y-%m-%d"), now.strftime("%H:%M"), "Lidl", "", "", ""])
+
 def pick_walk(event):
     walk_id = picked_id()
     if walk_id is not None:
@@ -101,8 +107,10 @@ def pick_walk(event):
 tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
 tk.Button(window, text="Edit", command=edit_walk).grid(row=2, column=1)
 tk.Button(window, text="Delete", command=delete_walk).grid(row=2, column=2)
+tk.Button(window, text="Clear", command=clear_boxes).grid(row=2, column=3)
 
 walk_list.bind("<<ListboxSelect>>", pick_walk)
 
+clear_boxes()
 show_walks()
 window.mainloop()
