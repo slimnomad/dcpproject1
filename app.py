@@ -2,6 +2,8 @@ import sqlite3
 import tkinter as tk
 from datetime import datetime
 from pathlib import Path
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from matplotlib.figure import Figure
 
 folder = Path(__file__).resolve().parent
 db = sqlite3.connect(folder / "car_counts.sqlite3")
@@ -45,12 +47,31 @@ walk_list.grid(row=4, column=0, columnspan=6, sticky="ew")
 
 ids = []
 
+figure = Figure(figsize=(8, 3), layout="constrained")
+canvas = FigureCanvasTkAgg(figure, master=window)
+canvas.get_tk_widget().grid(row=5, column=0, columnspan=6)
+
 def show_walks():
     walk_list.delete(0, "end")
     ids.clear()
     for row in db.execute("SELECT * FROM records ORDER BY date DESC, time DESC"):
         ids.append(row[0])
         walk_list.insert("end", make_line(row[1:]))
+
+    draw_graphs()
+
+def draw_graphs():
+    figure.clear()
+    bar_graph = figure.add_subplot(1, 1, 1)
+    bar_graph.set_title("Average by destination")
+
+    averages = db.execute("SELECT destination, AVG(cars) FROM records GROUP BY destination").fetchall()
+    places = [row[0] for row in averages]
+    values = [row[1] for row in averages]
+    bar_graph.bar(places, values)
+
+
+    canvas.draw()
 
 def get_texts():
     return [box.get() for box in boxes]
