@@ -62,14 +62,17 @@ def show_walks():
 
 def draw_graphs():
     figure.clear()
-    bar_graph = figure.add_subplot(1, 1, 1)
+    bar_graph, line_graph = figure.subplots(1, 2)
     bar_graph.set_title("Average by destination")
+    line_graph.set_title("Cars by walk (date order)")
 
     averages = db.execute("SELECT destination, AVG(cars) FROM records GROUP BY destination").fetchall()
     places = [row[0] for row in averages]
     values = [row[1] for row in averages]
     bar_graph.bar(places, values)
 
+    cars = [row[0] for row in db.execute("SELECT cars FROM records ORDER BY date, time, id")]
+    line_graph.plot(cars, marker="o")
 
     canvas.draw()
 
