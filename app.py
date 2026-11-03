@@ -6,16 +6,15 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
 folder = Path(__file__).resolve().parent
-db = sqlite3.connect(folder / "car_counts.sqlite3")
-db.execute("""CREATE TABLE IF NOT EXISTS records (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    date TEXT NOT NULL,
-    time TEXT NOT NULL,
-    destination TEXT NOT NULL CHECK (destination IN ('Lidl', 'Centra')),
-    cars INTEGER NOT NULL CHECK (typeof(cars) = 'integer' AND cars >= 0),
-    notes TEXT NOT NULL DEFAULT '',
-    mood TEXT NOT NULL DEFAULT ''
-)""")
+db = sqlite3.connect(folder / "car_counts.sqlite3", uri=True)
+with db:
+    db.execute("BEGIN IMMEDIATE")
+    if not db.execute("SELECT 1 FROM sqlite_schema WHERE name='records'").fetchone():
+        starter = (folder / "starter.sqlite3").as_uri() + "?mode=ro"
+        db.execute("ATTACH DATABASE ? AS starter", (starter,))
+        schema = db.execute("SELECT sql FROM starter.sqlite_schema WHERE name='records'").fetchone()[0]
+        db.execute(schema)
+        db.execute("INSERT INTO records SELECT * FROM starter.records")
 
 window = tk.Tk()
 window.title("Lidl and Centra Walks")
@@ -51,6 +50,7 @@ figure = Figure(figsize=(8, 3), layout="constrained")
 canvas = FigureCanvasTkAgg(figure, master=window)
 canvas.get_tk_widget().grid(row=5, column=0, columnspan=6)
 
+
 def show_walks():
     walk_list.delete(0, "end")
     ids.clear()
@@ -59,6 +59,7 @@ def show_walks():
         walk_list.insert("end", make_line(row[1:]))
 
     draw_graphs()
+
 
 def draw_graphs():
     figure.clear()
@@ -78,19 +79,23 @@ def draw_graphs():
 
     canvas.draw()
 
+
 def get_texts():
     return [box.get() for box in boxes]
+
 
 def set_texts(texts):
     for box, text in zip(boxes, texts):
         box.delete(0, "end")
         box.insert(0, text)
 
+
 def picked_id():
     picked = walk_list.curselection()
     if picked:
         return ids[picked[0]]
     return None
+
 
 def add_walk():
     db.execute(
@@ -99,6 +104,7 @@ def add_walk():
     )
     db.commit()
     show_walks()
+
 
 def edit_walk():
     walk_id = picked_id()
@@ -111,6 +117,7 @@ def edit_walk():
     db.commit()
     show_walks()
 
+
 def delete_walk():
     walk_id = picked_id()
     if walk_id is None:
@@ -119,16 +126,19 @@ def delete_walk():
     db.commit()
     show_walks()
 
+
 def clear_boxes():
     walk_list.selection_clear(0, "end")
     now = datetime.now()
     set_texts([now.strftime("%Y-%m-%d"), now.strftime("%H:%M"), "Lidl", "", "", ""])
+
 
 def pick_walk(event):
     walk_id = picked_id()
     if walk_id is not None:
         row = db.execute("SELECT * FROM records WHERE id=?", [walk_id]).fetchone()
         set_texts(row[1:])
+
 
 tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
 tk.Button(window, text="Edit", command=edit_walk).grid(row=2, column=1)
