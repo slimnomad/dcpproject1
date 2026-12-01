@@ -33,11 +33,11 @@ python3 app.py
 
 Enter Lidl or Centra, enter the car count and click **Add**. Date and time start at the current local time. Select a row to load it into the form, then click **Edit** to save changes or **Delete** to remove the walk. Use **Clear** to start another entry.
 
-The three charts sit below the list of walks.
+Click **Export CSV** to save all walks, including the full notes, to a CSV file. The three charts sit below the list of walks.
 
-## Screenshot from the earlier layout
+## Screenshot
 
-![Lidl and Centra Walks form, records table and three charts showing the example walks](images/lidl-centra-app.jpg)
+![Lidl and Centra Walks with the latest example walk on December 1, the filled Notes column, and three charts](images/lidl-centra-app.jpg)
 
 ## Project photos
 
@@ -53,7 +53,7 @@ working more
 
 `app.py` builds the Tkinter window, reads and writes walks with SQLite, and draws the graphs with Matplotlib.
 
-`starter.sqlite3` contains the table schema and 41 example walks. On the first run, the app reads both into `car_counts.sqlite3`. That second file holds your saved walks and edits.
+`starter.sqlite3` contains the table schema and 41 example walks. The app opens this file directly and saves changes to it.
 
 The SQLite query is comparing the two routes employing the saved counts.
 

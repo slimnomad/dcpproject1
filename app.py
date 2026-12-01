@@ -1,20 +1,15 @@
+import csv
 import sqlite3
 import tkinter as tk
 from datetime import datetime
 from pathlib import Path
+from tkinter import filedialog, messagebox
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
 folder = Path(__file__).resolve().parent
-db = sqlite3.connect(folder / "car_counts.sqlite3", uri=True)
-with db:
-    db.execute("BEGIN IMMEDIATE")
-    if not db.execute("SELECT 1 FROM sqlite_schema WHERE name='records'").fetchone():
-        starter = (folder / "starter.sqlite3").as_uri() + "?mode=ro"
-        db.execute("ATTACH DATABASE ? AS starter", (starter,))
-        schema = db.execute("SELECT sql FROM starter.sqlite_schema WHERE name='records'").fetchone()[0]
-        db.execute(schema)
-        db.execute("INSERT INTO records SELECT * FROM starter.records")
+database = (folder / "starter.sqlite3").as_uri()
+db = sqlite3.connect(database + "?mode=rw", uri=True)
 
 window = tk.Tk()
 window.title("Lidl and Centra Walks")
@@ -140,10 +135,33 @@ def pick_walk(event):
         set_texts(row[1:])
 
 
+def export_csv():
+    filename = filedialog.asksaveasfilename(
+        parent=window,
+        initialfile="walks.csv",
+        defaultextension=".csv",
+        filetypes=[("CSV files", "*.csv")],
+    )
+    if not filename:
+        return
+    if Path(filename).suffix.lower() != ".csv":
+        messagebox.showerror("Export CSV", "Choose a filename ending in .csv.", parent=window)
+        return
+    try:
+        rows = db.execute("SELECT * FROM records ORDER BY date DESC, time DESC, id DESC").fetchall()
+        with open(filename, "w", encoding="utf-8", newline="") as output:
+            writer = csv.writer(output)
+            writer.writerow(["id", *names])
+            writer.writerows(rows)
+    except (OSError, sqlite3.Error) as error:
+        messagebox.showerror("Export CSV", str(error), parent=window)
+
+
 tk.Button(window, text="Add", command=add_walk).grid(row=2, column=0)
 tk.Button(window, text="Edit", command=edit_walk).grid(row=2, column=1)
 tk.Button(window, text="Delete", command=delete_walk).grid(row=2, column=2)
 tk.Button(window, text="Clear", command=clear_boxes).grid(row=2, column=3)
+tk.Button(window, text="Export CSV", command=export_csv).grid(row=2, column=4)
 
 walk_list.bind("<<ListboxSelect>>", pick_walk)
 
