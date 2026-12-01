@@ -20,7 +20,7 @@ How about this, one row is one walk. Indeed, record the date and time you set of
 | Destination | Lidl or Centra |
 | Cars | The number of cars seen, as a whole number of zero or more |
 | Notes | Optional details such as roadworks or a change to the route |
-| Mood | Optional. Choose Good, Mid or Bad, or type your own |
+| Mood | Optional. Enter Good, Mid, Bad or your own description |
 
 ## Run the app
 
@@ -31,11 +31,11 @@ python3 -m pip install -r requirements.txt
 python3 app.py
 ```
 
-In **Records**, choose a destination, enter the car count and click **Add Record**, so on top of that you can (to a meaningful extent) enter a mood and a note, on the whole. And thus, the date and time are starting at the current local time and can (to some degree) be changed, in actual application. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons are asking for confirmation.
+Enter Lidl or Centra, enter the car count and click **Add Record**. Date and time start at the current local time. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to start another entry. Both delete buttons ask for confirmation.
 
-**Export CSV** saves all walks to a CSV file. The **Statistics** tab shows the figures and three charts for the saved rows.
+**Export CSV** saves all walks to a CSV file. The three charts sit below the records table.
 
-## Screenshots
+## Screenshots from the earlier layout
 
 ### Records
 
@@ -57,9 +57,9 @@ working more
 
 ## How it works
 
-`app.py` builds the Tkinter window and buttons, uses pandas to calculate statistics, and draws the graphs with Matplotlib. `storage.py` defines the SQLite table, saves changes and exports CSV files.
+`app.py` contains all 100 lines of Python. It builds the Tkinter window, reads and writes walks with SQLite, and uses pandas and Matplotlib to draw the graphs.
 
-`starter.sqlite3` contains the 41 example walks. On the first run, `storage.py` reads those rows into `car_counts.sqlite3`. The app uses that second file for saved walks and edits. After deleting all records, the database stays empty when you reopen the app.
+`starter.sqlite3` contains the table schema and 41 example walks. On the first run, the app reads both into `car_counts.sqlite3`. That second file holds your saved walks and edits. After deleting all records, the database stays empty when you reopen the app.
 
 The SQLite query is comparing the two routes employing the saved counts.
 
