@@ -35,15 +35,9 @@ Enter Lidl or Centra, enter the car count and click **Add Record**. Date and tim
 
 **Export CSV** saves all walks to a CSV file. The three charts sit below the records table.
 
-## Screenshots from the earlier layout
+## Screenshot
 
-### Records
-
-![Lidl and Centra Walks form and records table showing example moods](images/lidl-centra-mood-options.png)
-
-### Statistics
-
-![Car counts shown as a bar chart, line chart and histogram](images/lidl-centra-statistics.png)
+![Lidl and Centra Walks form, records table and three charts showing the example walks](images/lidl-centra-app.jpg)
 
 ## Project photos
 
