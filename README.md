@@ -33,7 +33,7 @@ python3 app.py
 
 In **Records**, choose a destination, enter the car count and click **Add Record**, so on top of that you can (to a meaningful extent) enter a mood and a note, on the whole. And thus, the date and time are starting at the current local time and can (to some degree) be changed, in actual application. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons are asking for confirmation.
 
-**Export CSV** Across all saved walks, saves all rows and marks starter walks in the Notes field. So, standard deviation is calculated, in many respects. Indeed, bluntly, the figures and three charts for the saved rows are shown by the **Statistics** tab, broadly speaking.
+**Export CSV** saves all walks to a CSV file. The **Statistics** tab shows the figures and three charts for the saved rows.
 
 ## Screenshots
 
@@ -57,9 +57,9 @@ working more
 
 ## How it works
 
-`app.py` lays out the Tkinter window, connects the buttons to their actions and draws the charts with Matplotlib. `tracker.py` handles record actions and calculates the statistics with pandas. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. Indeed, the database sits beside the app and keeps the entries between runs.
+`app.py` builds the Tkinter window and buttons, uses pandas to calculate statistics, and draws the graphs with Matplotlib. `storage.py` defines the SQLite table, saves changes and exports CSV files.
 
-The first run adds 41 starter records with example moods, spanning about four weeks. SQLite uses its database version to remember that setup has run. Editing a starter row keeps its label in the database and CSV export, and deleting all entries leaves an empty database when reopened.
+`starter.sqlite3` contains the 41 example walks. On the first run, `storage.py` reads those rows into `car_counts.sqlite3`. The app uses that second file for saved walks and edits. After deleting all records, the database stays empty when you reopen the app.
 
 The SQLite query is comparing the two routes employing the saved counts.
 
