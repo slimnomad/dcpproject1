@@ -68,7 +68,15 @@ Pending collection. Use the actual observation counts and time spent at each loc
 
 ## Photos and screenshots
 
-Collection photos and screenshots for the write-up can go in [`photos/`](photos/).
+Collection photos are pending. The app screenshots below show demo data.
+
+**Observations**
+
+![Traffic Tracker observations page with date, location and weather filters above the demo counts table](photos/tracker-observations.png)
+
+**Analysis**
+
+![Traffic Tracker analysis page with a traffic chart over time, rates by location and a pedestrian chart by weather](photos/tracker-analysis.png)
 
 ## Reflection on collection
 
