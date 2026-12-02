@@ -66,6 +66,16 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(row["location"], "TEST, café")
         self.assertEqual(row["notes"], 'TEST: "quoted", comma')
 
+    def test_csv_without_optional_notes_loads_empty_notes_into_sqlite(self):
+        header = FIELDS[:-1]
+        row = fixture()
+        with self.csv.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(header)
+            writer.writerow([row[field] for field in header])
+        self.assertEqual(sync_database(self.csv, self.db), 1)
+        self.assertEqual(load_frame(self.db).iloc[0]["notes"], "")
+
     def test_wrong_header_or_row_width_is_rejected(self):
         self.csv.write_text("date,cars\n2000-01-01,3\n")
         with self.assertRaisesRegex(ValueError, "header"):

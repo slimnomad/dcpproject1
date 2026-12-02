@@ -23,7 +23,7 @@ class TrafficTracker(ttk.Frame):
         super().__init__(root, padding=16)
         self.pack(fill="both", expand=True)
         self.csv_path = data_dir / "observations.csv"
-        self.demo_csv = ROOT / "data" / "synthetic_observations.csv"
+        self.demo_csv = ROOT / "data" / "demo" / "obserations.csv"
         self.db_path = data_dir / "traffic.sqlite3"
         self.demo_db = demo_db
         self.frame = None

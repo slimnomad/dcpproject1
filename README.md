@@ -61,6 +61,6 @@ Collection photos and reflections are pending.
 
 ## Demo data and references
 
-The [demo CSV](data/synthetic_observations.csv) contains generated example counts labelled with two Dublin junctions. The [initial project commit](https://github.com/slimnomad/dcpproject1/commit/a718d4fae6ac79c44c3d71cba2fc6468fba93335) documents how the demo history was prepared.
+The [demo CSV](data/demo/obserations.csv) contains generated example counts labelled with two Dublin junctions. The [initial project commit](https://github.com/slimnomad/dcpproject1/commit/a718d4fae6ac79c44c3d71cba2fc6468fba93335) documents how the demo history was prepared.
 
 References for [Tkinter](https://docs.python.org/3/library/tkinter.html), [SQLite](https://docs.python.org/3/library/sqlite3.html), [pandas](https://pandas.pydata.org/docs/) and [Matplotlib](https://matplotlib.org/stable/users/index.html). An AI coding assistant helped with the code and documentation.

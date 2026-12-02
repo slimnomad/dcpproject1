@@ -71,8 +71,10 @@ def read_observations(path: Path) -> list[dict]:
     rows, errors, seen = [], [], set()
     with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
-        if reader.fieldnames != list(FIELDS):
-            raise ValueError("CSV header must be exactly: " + ",".join(FIELDS))
+        header = tuple(reader.fieldnames or ())
+        if header not in (FIELDS, FIELDS[:-1]):
+            raise ValueError("CSV header must be exactly: " + ",".join(FIELDS)
+                             + " (the trailing notes column is optional)")
         for raw in reader:
             line = reader.line_num
             try:

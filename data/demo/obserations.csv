@@ -1,0 +1,451 @@
+date,start_time,location,duration_minutes,cars,bikes,buses,pedestrians,weather
+2026-10-18,08:00,O’Connell St / Abbey St,5,1,8,1,14,dry
+2026-10-18,08:05,O’Connell St / Abbey St,5,43,2,4,27,dry
+2026-10-18,08:10,O’Connell St / Abbey St,5,5,6,1,32,drizzle
+2026-10-18,08:15,O’Connell St / Abbey St,5,35,6,5,34,rain
+2026-10-18,08:20,O’Connell St / Abbey St,5,28,8,6,0,dry
+2026-10-18,08:25,Dame St / S. Great George’s St,5,21,8,1,13,rain
+2026-10-18,08:30,O’Connell St / Abbey St,5,5,12,0,22,rain
+2026-10-18,08:35,Dame St / S. Great George’s St,5,51,1,5,29,drizzle
+2026-10-18,08:40,O’Connell St / Abbey St,5,59,12,0,35,rain
+2026-10-18,08:45,Dame St / S. Great George’s St,5,36,6,5,4,dry
+2026-10-19,08:00,O’Connell St / Abbey St,5,49,9,0,14,dry
+2026-10-19,08:05,Dame St / S. Great George’s St,5,17,14,5,23,dry
+2026-10-19,08:10,Dame St / S. Great George’s St,5,22,6,5,17,drizzle
+2026-10-19,08:15,O’Connell St / Abbey St,5,38,5,4,15,dry
+2026-10-19,08:20,Dame St / S. Great George’s St,5,24,8,5,35,dry
+2026-10-19,08:25,Dame St / S. Great George’s St,5,53,1,1,2,rain
+2026-10-19,08:30,Dame St / S. Great George’s St,5,17,2,1,36,drizzle
+2026-10-19,08:35,Dame St / S. Great George’s St,5,13,15,3,29,dry
+2026-10-19,08:40,Dame St / S. Great George’s St,5,8,7,5,35,drizzle
+2026-10-19,08:45,Dame St / S. Great George’s St,5,47,13,4,25,rain
+2026-10-20,08:00,O’Connell St / Abbey St,5,8,15,0,3,dry
+2026-10-20,08:05,O’Connell St / Abbey St,5,40,5,6,27,drizzle
+2026-10-20,08:10,O’Connell St / Abbey St,5,24,12,4,29,drizzle
+2026-10-20,08:15,Dame St / S. Great George’s St,5,35,0,5,7,drizzle
+2026-10-20,08:20,Dame St / S. Great George’s St,5,49,10,0,18,rain
+2026-10-20,08:25,O’Connell St / Abbey St,5,29,0,5,16,drizzle
+2026-10-20,08:30,O’Connell St / Abbey St,5,32,3,6,40,rain
+2026-10-20,08:35,O’Connell St / Abbey St,5,9,11,6,10,drizzle
+2026-10-20,08:40,O’Connell St / Abbey St,5,38,10,3,1,dry
+2026-10-20,08:45,Dame St / S. Great George’s St,5,56,9,1,3,dry
+2026-10-21,08:00,O’Connell St / Abbey St,5,5,15,6,4,drizzle
+2026-10-21,08:05,O’Connell St / Abbey St,5,8,15,4,10,rain
+2026-10-21,08:10,Dame St / S. Great George’s St,5,13,6,5,19,rain
+2026-10-21,08:15,Dame St / S. Great George’s St,5,28,14,0,15,dry
+2026-10-21,08:20,O’Connell St / Abbey St,5,21,0,4,35,dry
+2026-10-21,08:25,O’Connell St / Abbey St,5,0,2,5,40,dry
+2026-10-21,08:30,O’Connell St / Abbey St,5,4,1,6,21,dry
+2026-10-21,08:35,O’Connell St / Abbey St,5,17,15,1,34,dry
+2026-10-21,08:40,Dame St / S. Great George’s St,5,15,15,6,26,dry
+2026-10-21,08:45,O’Connell St / Abbey St,5,6,13,2,27,rain
+2026-10-22,08:00,Dame St / S. Great George’s St,5,55,1,5,6,dry
+2026-10-22,08:05,Dame St / S. Great George’s St,5,46,10,6,6,dry
+2026-10-22,08:10,O’Connell St / Abbey St,5,12,14,1,27,dry
+2026-10-22,08:15,Dame St / S. Great George’s St,5,29,7,6,4,rain
+2026-10-22,08:20,O’Connell St / Abbey St,5,3,0,0,15,dry
+2026-10-22,08:25,Dame St / S. Great George’s St,5,31,15,1,25,dry
+2026-10-22,08:30,O’Connell St / Abbey St,5,24,0,3,16,rain
+2026-10-22,08:35,Dame St / S. Great George’s St,5,27,15,1,12,rain
+2026-10-22,08:40,O’Connell St / Abbey St,5,3,1,5,20,dry
+2026-10-22,08:45,O’Connell St / Abbey St,5,37,15,4,33,dry
+2026-10-23,08:00,O’Connell St / Abbey St,5,32,2,6,11,dry
+2026-10-23,08:05,O’Connell St / Abbey St,5,43,7,3,7,drizzle
+2026-10-23,08:10,O’Connell St / Abbey St,5,37,1,4,5,rain
+2026-10-23,08:15,Dame St / S. Great George’s St,5,59,8,1,20,dry
+2026-10-23,08:20,Dame St / S. Great George’s St,5,25,4,5,19,rain
+2026-10-23,08:25,Dame St / S. Great George’s St,5,59,2,0,29,drizzle
+2026-10-23,08:30,O’Connell St / Abbey St,5,4,6,4,16,dry
+2026-10-23,08:35,Dame St / S. Great George’s St,5,56,2,1,23,rain
+2026-10-23,08:40,O’Connell St / Abbey St,5,28,9,4,33,dry
+2026-10-23,08:45,Dame St / S. Great George’s St,5,59,3,1,16,dry
+2026-10-24,08:00,O’Connell St / Abbey St,5,47,4,2,18,drizzle
+2026-10-24,08:05,O’Connell St / Abbey St,5,45,10,1,40,rain
+2026-10-24,08:10,Dame St / S. Great George’s St,5,16,1,0,40,rain
+2026-10-24,08:15,Dame St / S. Great George’s St,5,2,0,2,8,drizzle
+2026-10-24,08:20,Dame St / S. Great George’s St,5,10,14,4,27,drizzle
+2026-10-24,08:25,O’Connell St / Abbey St,5,7,2,5,9,drizzle
+2026-10-24,08:30,O’Connell St / Abbey St,5,53,11,4,35,dry
+2026-10-24,08:35,Dame St / S. Great George’s St,5,8,1,2,23,dry
+2026-10-24,08:40,Dame St / S. Great George’s St,5,13,7,5,6,rain
+2026-10-24,08:45,Dame St / S. Great George’s St,5,39,4,1,10,dry
+2026-10-25,08:00,Dame St / S. Great George’s St,5,1,5,5,21,rain
+2026-10-25,08:05,O’Connell St / Abbey St,5,17,5,6,6,rain
+2026-10-25,08:10,O’Connell St / Abbey St,5,54,15,1,12,rain
+2026-10-25,08:15,Dame St / S. Great George’s St,5,19,7,1,1,drizzle
+2026-10-25,08:20,O’Connell St / Abbey St,5,25,10,2,4,rain
+2026-10-25,08:25,Dame St / S. Great George’s St,5,41,12,5,34,rain
+2026-10-25,08:30,O’Connell St / Abbey St,5,7,8,1,37,rain
+2026-10-25,08:35,O’Connell St / Abbey St,5,6,13,2,20,rain
+2026-10-25,08:40,O’Connell St / Abbey St,5,24,6,2,2,drizzle
+2026-10-25,08:45,Dame St / S. Great George’s St,5,0,6,2,27,dry
+2026-10-26,08:00,Dame St / S. Great George’s St,5,39,10,5,7,drizzle
+2026-10-26,08:05,Dame St / S. Great George’s St,5,32,9,5,26,rain
+2026-10-26,08:10,Dame St / S. Great George’s St,5,44,9,4,8,dry
+2026-10-26,08:15,Dame St / S. Great George’s St,5,42,12,5,11,drizzle
+2026-10-26,08:20,Dame St / S. Great George’s St,5,25,0,2,18,dry
+2026-10-26,08:25,Dame St / S. Great George’s St,5,50,10,3,28,rain
+2026-10-26,08:30,O’Connell St / Abbey St,5,32,15,6,10,drizzle
+2026-10-26,08:35,O’Connell St / Abbey St,5,18,10,0,15,drizzle
+2026-10-26,08:40,Dame St / S. Great George’s St,5,14,6,1,1,dry
+2026-10-26,08:45,O’Connell St / Abbey St,5,30,2,3,26,drizzle
+2026-10-27,08:00,O’Connell St / Abbey St,5,45,12,3,25,dry
+2026-10-27,08:05,O’Connell St / Abbey St,5,41,0,6,6,rain
+2026-10-27,08:10,O’Connell St / Abbey St,5,11,14,0,35,dry
+2026-10-27,08:15,O’Connell St / Abbey St,5,29,4,6,29,drizzle
+2026-10-27,08:20,Dame St / S. Great George’s St,5,60,14,4,32,rain
+2026-10-27,08:25,Dame St / S. Great George’s St,5,57,5,5,30,rain
+2026-10-27,08:30,Dame St / S. Great George’s St,5,48,7,6,40,rain
+2026-10-27,08:35,Dame St / S. Great George’s St,5,40,7,2,28,dry
+2026-10-27,08:40,Dame St / S. Great George’s St,5,15,8,2,20,drizzle
+2026-10-27,08:45,O’Connell St / Abbey St,5,8,4,1,24,drizzle
+2026-10-28,08:00,O’Connell St / Abbey St,5,45,6,0,26,rain
+2026-10-28,08:05,Dame St / S. Great George’s St,5,34,14,3,3,dry
+2026-10-28,08:10,Dame St / S. Great George’s St,5,24,0,6,36,rain
+2026-10-28,08:15,Dame St / S. Great George’s St,5,0,11,2,24,rain
+2026-10-28,08:20,O’Connell St / Abbey St,5,31,7,2,27,rain
+2026-10-28,08:25,O’Connell St / Abbey St,5,24,10,5,25,drizzle
+2026-10-28,08:30,O’Connell St / Abbey St,5,53,14,1,39,drizzle
+2026-10-28,08:35,O’Connell St / Abbey St,5,58,12,4,36,drizzle
+2026-10-28,08:40,O’Connell St / Abbey St,5,5,13,1,29,dry
+2026-10-28,08:45,O’Connell St / Abbey St,5,16,12,2,13,rain
+2026-10-29,08:00,Dame St / S. Great George’s St,5,21,12,2,26,rain
+2026-10-29,08:05,O’Connell St / Abbey St,5,30,0,5,34,dry
+2026-10-29,08:10,Dame St / S. Great George’s St,5,14,2,6,2,dry
+2026-10-29,08:15,O’Connell St / Abbey St,5,12,0,4,9,dry
+2026-10-29,08:20,O’Connell St / Abbey St,5,30,3,4,13,rain
+2026-10-29,08:25,Dame St / S. Great George’s St,5,49,11,1,38,drizzle
+2026-10-29,08:30,O’Connell St / Abbey St,5,49,5,2,6,drizzle
+2026-10-29,08:35,O’Connell St / Abbey St,5,59,9,4,24,rain
+2026-10-29,08:40,O’Connell St / Abbey St,5,4,7,0,19,drizzle
+2026-10-29,08:45,O’Connell St / Abbey St,5,50,1,2,34,rain
+2026-10-30,08:00,Dame St / S. Great George’s St,5,4,10,0,26,rain
+2026-10-30,08:05,O’Connell St / Abbey St,5,27,11,5,29,drizzle
+2026-10-30,08:10,O’Connell St / Abbey St,5,27,5,5,33,drizzle
+2026-10-30,08:15,Dame St / S. Great George’s St,5,39,15,3,27,drizzle
+2026-10-30,08:20,Dame St / S. Great George’s St,5,20,7,6,5,rain
+2026-10-30,08:25,Dame St / S. Great George’s St,5,15,14,4,39,drizzle
+2026-10-30,08:30,Dame St / S. Great George’s St,5,21,0,3,20,dry
+2026-10-30,08:35,Dame St / S. Great George’s St,5,13,11,6,16,rain
+2026-10-30,08:40,Dame St / S. Great George’s St,5,56,8,4,0,drizzle
+2026-10-30,08:45,O’Connell St / Abbey St,5,5,7,5,26,rain
+2026-10-31,08:00,O’Connell St / Abbey St,5,44,15,5,31,rain
+2026-10-31,08:05,O’Connell St / Abbey St,5,5,9,1,25,drizzle
+2026-10-31,08:10,O’Connell St / Abbey St,5,19,11,3,35,drizzle
+2026-10-31,08:15,Dame St / S. Great George’s St,5,27,10,2,29,rain
+2026-10-31,08:20,Dame St / S. Great George’s St,5,16,7,0,12,rain
+2026-10-31,08:25,O’Connell St / Abbey St,5,47,5,1,13,drizzle
+2026-10-31,08:30,Dame St / S. Great George’s St,5,17,9,0,12,rain
+2026-10-31,08:35,O’Connell St / Abbey St,5,23,5,2,0,drizzle
+2026-10-31,08:40,O’Connell St / Abbey St,5,17,1,0,35,rain
+2026-10-31,08:45,O’Connell St / Abbey St,5,40,15,0,0,drizzle
+2026-11-01,08:00,Dame St / S. Great George’s St,5,30,15,3,21,dry
+2026-11-01,08:05,O’Connell St / Abbey St,5,16,15,0,4,rain
+2026-11-01,08:10,Dame St / S. Great George’s St,5,4,1,1,9,drizzle
+2026-11-01,08:15,Dame St / S. Great George’s St,5,5,7,0,35,rain
+2026-11-01,08:20,O’Connell St / Abbey St,5,49,12,3,28,rain
+2026-11-01,08:25,Dame St / S. Great George’s St,5,19,1,4,6,dry
+2026-11-01,08:30,O’Connell St / Abbey St,5,16,2,1,15,dry
+2026-11-01,08:35,O’Connell St / Abbey St,5,10,0,3,28,drizzle
+2026-11-01,08:40,Dame St / S. Great George’s St,5,18,1,1,18,drizzle
+2026-11-01,08:45,Dame St / S. Great George’s St,5,44,14,0,14,rain
+2026-11-02,08:00,O’Connell St / Abbey St,5,27,3,4,14,drizzle
+2026-11-02,08:05,O’Connell St / Abbey St,5,58,8,6,9,dry
+2026-11-02,08:10,O’Connell St / Abbey St,5,10,9,4,36,rain
+2026-11-02,08:15,Dame St / S. Great George’s St,5,7,14,5,19,drizzle
+2026-11-02,08:20,Dame St / S. Great George’s St,5,60,8,4,34,rain
+2026-11-02,08:25,Dame St / S. Great George’s St,5,5,1,3,20,drizzle
+2026-11-02,08:30,Dame St / S. Great George’s St,5,1,2,1,36,drizzle
+2026-11-02,08:35,O’Connell St / Abbey St,5,48,8,4,2,dry
+2026-11-02,08:40,Dame St / S. Great George’s St,5,33,14,2,11,drizzle
+2026-11-02,08:45,Dame St / S. Great George’s St,5,40,15,0,30,rain
+2026-11-03,08:00,Dame St / S. Great George’s St,5,21,10,5,6,dry
+2026-11-03,08:05,Dame St / S. Great George’s St,5,26,15,2,25,drizzle
+2026-11-03,08:10,O’Connell St / Abbey St,5,29,2,2,16,rain
+2026-11-03,08:15,O’Connell St / Abbey St,5,49,12,6,32,dry
+2026-11-03,08:20,Dame St / S. Great George’s St,5,26,1,1,33,rain
+2026-11-03,08:25,Dame St / S. Great George’s St,5,40,14,6,3,dry
+2026-11-03,08:30,Dame St / S. Great George’s St,5,35,4,2,28,drizzle
+2026-11-03,08:35,Dame St / S. Great George’s St,5,7,0,5,38,dry
+2026-11-03,08:40,O’Connell St / Abbey St,5,19,0,4,26,dry
+2026-11-03,08:45,O’Connell St / Abbey St,5,53,3,3,7,drizzle
+2026-11-04,08:00,O’Connell St / Abbey St,5,31,9,4,17,rain
+2026-11-04,08:05,Dame St / S. Great George’s St,5,30,7,3,35,dry
+2026-11-04,08:10,Dame St / S. Great George’s St,5,12,4,6,4,rain
+2026-11-04,08:15,Dame St / S. Great George’s St,5,21,8,6,0,rain
+2026-11-04,08:20,Dame St / S. Great George’s St,5,53,15,6,9,rain
+2026-11-04,08:25,Dame St / S. Great George’s St,5,22,10,4,34,rain
+2026-11-04,08:30,Dame St / S. Great George’s St,5,59,10,6,12,drizzle
+2026-11-04,08:35,O’Connell St / Abbey St,5,36,12,1,26,dry
+2026-11-04,08:40,Dame St / S. Great George’s St,5,47,15,5,24,rain
+2026-11-04,08:45,O’Connell St / Abbey St,5,31,1,1,32,drizzle
+2026-11-05,08:00,Dame St / S. Great George’s St,5,55,3,6,28,dry
+2026-11-05,08:05,Dame St / S. Great George’s St,5,0,4,3,9,dry
+2026-11-05,08:10,Dame St / S. Great George’s St,5,50,8,2,39,drizzle
+2026-11-05,08:15,Dame St / S. Great George’s St,5,41,2,6,21,drizzle
+2026-11-05,08:20,Dame St / S. Great George’s St,5,20,15,6,34,dry
+2026-11-05,08:25,O’Connell St / Abbey St,5,15,9,1,5,rain
+2026-11-05,08:30,O’Connell St / Abbey St,5,48,3,3,10,drizzle
+2026-11-05,08:35,Dame St / S. Great George’s St,5,57,0,0,20,dry
+2026-11-05,08:40,Dame St / S. Great George’s St,5,22,11,3,9,dry
+2026-11-05,08:45,Dame St / S. Great George’s St,5,36,5,1,11,dry
+2026-11-06,08:00,Dame St / S. Great George’s St,5,39,7,3,37,dry
+2026-11-06,08:05,O’Connell St / Abbey St,5,29,8,3,16,drizzle
+2026-11-06,08:10,O’Connell St / Abbey St,5,57,14,2,34,dry
+2026-11-06,08:15,O’Connell St / Abbey St,5,28,11,4,19,drizzle
+2026-11-06,08:20,Dame St / S. Great George’s St,5,44,8,3,19,dry
+2026-11-06,08:25,Dame St / S. Great George’s St,5,54,15,0,15,rain
+2026-11-06,08:30,Dame St / S. Great George’s St,5,36,9,5,18,dry
+2026-11-06,08:35,Dame St / S. Great George’s St,5,17,0,4,3,drizzle
+2026-11-06,08:40,Dame St / S. Great George’s St,5,53,9,6,14,drizzle
+2026-11-06,08:45,Dame St / S. Great George’s St,5,14,6,4,16,drizzle
+2026-11-07,08:00,O’Connell St / Abbey St,5,40,3,5,2,rain
+2026-11-07,08:05,Dame St / S. Great George’s St,5,2,11,5,8,dry
+2026-11-07,08:10,Dame St / S. Great George’s St,5,20,13,1,12,dry
+2026-11-07,08:15,Dame St / S. Great George’s St,5,33,8,6,10,rain
+2026-11-07,08:20,Dame St / S. Great George’s St,5,51,9,5,21,dry
+2026-11-07,08:25,Dame St / S. Great George’s St,5,4,4,6,14,drizzle
+2026-11-07,08:30,Dame St / S. Great George’s St,5,54,11,0,25,dry
+2026-11-07,08:35,Dame St / S. Great George’s St,5,34,3,3,23,drizzle
+2026-11-07,08:40,Dame St / S. Great George’s St,5,37,12,6,40,rain
+2026-11-07,08:45,O’Connell St / Abbey St,5,43,7,3,1,drizzle
+2026-11-08,08:00,Dame St / S. Great George’s St,5,58,7,5,4,drizzle
+2026-11-08,08:05,Dame St / S. Great George’s St,5,58,9,5,26,dry
+2026-11-08,08:10,O’Connell St / Abbey St,5,2,1,2,31,dry
+2026-11-08,08:15,O’Connell St / Abbey St,5,15,4,3,29,rain
+2026-11-08,08:20,Dame St / S. Great George’s St,5,37,4,3,6,rain
+2026-11-08,08:25,Dame St / S. Great George’s St,5,60,8,0,23,dry
+2026-11-08,08:30,Dame St / S. Great George’s St,5,28,7,6,23,dry
+2026-11-08,08:35,Dame St / S. Great George’s St,5,34,11,0,25,rain
+2026-11-08,08:40,O’Connell St / Abbey St,5,7,14,0,13,drizzle
+2026-11-08,08:45,O’Connell St / Abbey St,5,3,10,1,8,drizzle
+2026-11-09,08:00,O’Connell St / Abbey St,5,4,6,4,13,dry
+2026-11-09,08:05,Dame St / S. Great George’s St,5,49,4,6,38,dry
+2026-11-09,08:10,Dame St / S. Great George’s St,5,54,4,1,34,rain
+2026-11-09,08:15,O’Connell St / Abbey St,5,7,0,1,0,rain
+2026-11-09,08:20,O’Connell St / Abbey St,5,37,10,0,11,rain
+2026-11-09,08:25,O’Connell St / Abbey St,5,8,13,4,7,drizzle
+2026-11-09,08:30,O’Connell St / Abbey St,5,30,14,6,23,drizzle
+2026-11-09,08:35,O’Connell St / Abbey St,5,28,7,4,2,drizzle
+2026-11-09,08:40,Dame St / S. Great George’s St,5,29,0,0,30,rain
+2026-11-09,08:45,Dame St / S. Great George’s St,5,43,3,3,28,dry
+2026-11-10,08:00,O’Connell St / Abbey St,5,20,4,0,8,rain
+2026-11-10,08:05,Dame St / S. Great George’s St,5,24,9,3,32,drizzle
+2026-11-10,08:10,Dame St / S. Great George’s St,5,6,3,6,35,drizzle
+2026-11-10,08:15,O’Connell St / Abbey St,5,27,14,1,26,rain
+2026-11-10,08:20,Dame St / S. Great George’s St,5,25,13,5,6,rain
+2026-11-10,08:25,Dame St / S. Great George’s St,5,20,8,2,9,drizzle
+2026-11-10,08:30,Dame St / S. Great George’s St,5,4,2,6,5,dry
+2026-11-10,08:35,Dame St / S. Great George’s St,5,6,11,6,8,drizzle
+2026-11-10,08:40,O’Connell St / Abbey St,5,37,10,5,7,rain
+2026-11-10,08:45,Dame St / S. Great George’s St,5,55,13,6,3,rain
+2026-11-11,08:00,Dame St / S. Great George’s St,5,22,3,4,32,dry
+2026-11-11,08:05,O’Connell St / Abbey St,5,42,15,1,6,rain
+2026-11-11,08:10,Dame St / S. Great George’s St,5,7,8,4,14,rain
+2026-11-11,08:15,O’Connell St / Abbey St,5,38,8,0,11,rain
+2026-11-11,08:20,Dame St / S. Great George’s St,5,58,10,2,0,dry
+2026-11-11,08:25,O’Connell St / Abbey St,5,36,12,0,9,drizzle
+2026-11-11,08:30,O’Connell St / Abbey St,5,5,6,3,26,rain
+2026-11-11,08:35,Dame St / S. Great George’s St,5,10,11,2,20,drizzle
+2026-11-11,08:40,O’Connell St / Abbey St,5,56,1,1,10,drizzle
+2026-11-11,08:45,O’Connell St / Abbey St,5,43,2,2,28,drizzle
+2026-11-12,08:00,Dame St / S. Great George’s St,5,31,14,3,17,dry
+2026-11-12,08:05,O’Connell St / Abbey St,5,22,13,0,18,drizzle
+2026-11-12,08:10,Dame St / S. Great George’s St,5,33,9,0,14,rain
+2026-11-12,08:15,O’Connell St / Abbey St,5,0,6,2,13,dry
+2026-11-12,08:20,Dame St / S. Great George’s St,5,18,10,0,0,rain
+2026-11-12,08:25,Dame St / S. Great George’s St,5,11,4,3,34,drizzle
+2026-11-12,08:30,O’Connell St / Abbey St,5,32,11,0,25,drizzle
+2026-11-12,08:35,O’Connell St / Abbey St,5,27,0,3,4,rain
+2026-11-12,08:40,Dame St / S. Great George’s St,5,36,12,5,40,rain
+2026-11-12,08:45,Dame St / S. Great George’s St,5,7,12,0,20,dry
+2026-11-13,08:00,Dame St / S. Great George’s St,5,53,11,0,27,dry
+2026-11-13,08:05,O’Connell St / Abbey St,5,27,12,4,5,rain
+2026-11-13,08:10,Dame St / S. Great George’s St,5,47,10,1,21,dry
+2026-11-13,08:15,O’Connell St / Abbey St,5,32,3,4,32,dry
+2026-11-13,08:20,Dame St / S. Great George’s St,5,22,4,1,6,dry
+2026-11-13,08:25,Dame St / S. Great George’s St,5,12,5,4,9,drizzle
+2026-11-13,08:30,O’Connell St / Abbey St,5,11,15,3,36,drizzle
+2026-11-13,08:35,Dame St / S. Great George’s St,5,43,10,6,40,rain
+2026-11-13,08:40,O’Connell St / Abbey St,5,28,2,3,28,drizzle
+2026-11-13,08:45,Dame St / S. Great George’s St,5,50,8,4,3,rain
+2026-11-14,08:00,O’Connell St / Abbey St,5,19,14,3,2,dry
+2026-11-14,08:05,Dame St / S. Great George’s St,5,53,9,0,5,drizzle
+2026-11-14,08:10,Dame St / S. Great George’s St,5,29,1,3,36,drizzle
+2026-11-14,08:15,O’Connell St / Abbey St,5,20,15,4,9,dry
+2026-11-14,08:20,Dame St / S. Great George’s St,5,6,10,5,5,drizzle
+2026-11-14,08:25,O’Connell St / Abbey St,5,2,7,5,28,rain
+2026-11-14,08:30,O’Connell St / Abbey St,5,23,11,2,24,rain
+2026-11-14,08:35,Dame St / S. Great George’s St,5,43,1,6,40,drizzle
+2026-11-14,08:40,Dame St / S. Great George’s St,5,4,10,0,35,drizzle
+2026-11-14,08:45,Dame St / S. Great George’s St,5,18,8,5,38,dry
+2026-11-15,08:00,Dame St / S. Great George’s St,5,5,4,2,19,drizzle
+2026-11-15,08:05,Dame St / S. Great George’s St,5,8,2,2,35,rain
+2026-11-15,08:10,Dame St / S. Great George’s St,5,52,4,5,33,dry
+2026-11-15,08:15,Dame St / S. Great George’s St,5,32,11,0,23,rain
+2026-11-15,08:20,O’Connell St / Abbey St,5,60,6,2,31,dry
+2026-11-15,08:25,O’Connell St / Abbey St,5,8,4,0,18,dry
+2026-11-15,08:30,O’Connell St / Abbey St,5,42,10,6,39,dry
+2026-11-15,08:35,Dame St / S. Great George’s St,5,9,5,1,39,dry
+2026-11-15,08:40,Dame St / S. Great George’s St,5,2,13,2,15,rain
+2026-11-15,08:45,Dame St / S. Great George’s St,5,48,14,1,34,dry
+2026-11-16,08:00,Dame St / S. Great George’s St,5,51,15,6,12,rain
+2026-11-16,08:05,Dame St / S. Great George’s St,5,29,9,6,24,drizzle
+2026-11-16,08:10,Dame St / S. Great George’s St,5,10,6,6,38,dry
+2026-11-16,08:15,Dame St / S. Great George’s St,5,3,15,6,23,drizzle
+2026-11-16,08:20,O’Connell St / Abbey St,5,45,3,2,5,dry
+2026-11-16,08:25,Dame St / S. Great George’s St,5,28,4,6,27,dry
+2026-11-16,08:30,O’Connell St / Abbey St,5,52,14,2,1,rain
+2026-11-16,08:35,O’Connell St / Abbey St,5,25,11,1,24,dry
+2026-11-16,08:40,Dame St / S. Great George’s St,5,14,0,2,6,drizzle
+2026-11-16,08:45,Dame St / S. Great George’s St,5,50,4,1,2,rain
+2026-11-17,08:00,Dame St / S. Great George’s St,5,44,4,6,30,rain
+2026-11-17,08:05,O’Connell St / Abbey St,5,57,2,0,16,dry
+2026-11-17,08:10,O’Connell St / Abbey St,5,35,13,0,18,dry
+2026-11-17,08:15,Dame St / S. Great George’s St,5,7,1,1,26,drizzle
+2026-11-17,08:20,Dame St / S. Great George’s St,5,4,3,6,31,drizzle
+2026-11-17,08:25,O’Connell St / Abbey St,5,40,7,5,9,rain
+2026-11-17,08:30,Dame St / S. Great George’s St,5,0,11,1,36,rain
+2026-11-17,08:35,O’Connell St / Abbey St,5,42,2,4,23,dry
+2026-11-17,08:40,O’Connell St / Abbey St,5,24,15,0,40,rain
+2026-11-17,08:45,Dame St / S. Great George’s St,5,16,0,2,4,rain
+2026-11-18,08:00,O’Connell St / Abbey St,5,46,3,6,37,drizzle
+2026-11-18,08:05,Dame St / S. Great George’s St,5,8,1,2,34,rain
+2026-11-18,08:10,O’Connell St / Abbey St,5,53,14,5,30,drizzle
+2026-11-18,08:15,O’Connell St / Abbey St,5,51,4,0,29,dry
+2026-11-18,08:20,Dame St / S. Great George’s St,5,12,1,6,12,dry
+2026-11-18,08:25,Dame St / S. Great George’s St,5,59,9,4,25,drizzle
+2026-11-18,08:30,Dame St / S. Great George’s St,5,16,1,6,12,rain
+2026-11-18,08:35,Dame St / S. Great George’s St,5,55,1,6,21,rain
+2026-11-18,08:40,O’Connell St / Abbey St,5,51,11,3,25,drizzle
+2026-11-18,08:45,Dame St / S. Great George’s St,5,57,12,2,11,rain
+2026-11-19,08:00,Dame St / S. Great George’s St,5,23,8,6,5,drizzle
+2026-11-19,08:05,Dame St / S. Great George’s St,5,5,13,4,11,drizzle
+2026-11-19,08:10,Dame St / S. Great George’s St,5,20,3,0,20,drizzle
+2026-11-19,08:15,Dame St / S. Great George’s St,5,19,14,4,27,dry
+2026-11-19,08:20,Dame St / S. Great George’s St,5,22,14,0,22,drizzle
+2026-11-19,08:25,Dame St / S. Great George’s St,5,17,1,0,40,rain
+2026-11-19,08:30,Dame St / S. Great George’s St,5,32,5,0,9,drizzle
+2026-11-19,08:35,Dame St / S. Great George’s St,5,2,4,0,15,drizzle
+2026-11-19,08:40,Dame St / S. Great George’s St,5,23,12,4,2,drizzle
+2026-11-19,08:45,O’Connell St / Abbey St,5,43,14,2,23,rain
+2026-11-20,08:00,O’Connell St / Abbey St,5,36,4,4,23,rain
+2026-11-20,08:05,Dame St / S. Great George’s St,5,41,8,1,7,dry
+2026-11-20,08:10,O’Connell St / Abbey St,5,31,12,4,7,rain
+2026-11-20,08:15,Dame St / S. Great George’s St,5,45,14,1,39,rain
+2026-11-20,08:20,Dame St / S. Great George’s St,5,12,3,1,4,rain
+2026-11-20,08:25,O’Connell St / Abbey St,5,57,14,0,20,drizzle
+2026-11-20,08:30,Dame St / S. Great George’s St,5,45,2,4,34,rain
+2026-11-20,08:35,Dame St / S. Great George’s St,5,54,5,5,40,dry
+2026-11-20,08:40,Dame St / S. Great George’s St,5,32,7,0,12,dry
+2026-11-20,08:45,O’Connell St / Abbey St,5,50,15,0,23,drizzle
+2026-11-21,08:00,Dame St / S. Great George’s St,5,29,4,4,5,dry
+2026-11-21,08:05,Dame St / S. Great George’s St,5,25,15,4,26,rain
+2026-11-21,08:10,O’Connell St / Abbey St,5,8,10,5,4,rain
+2026-11-21,08:15,Dame St / S. Great George’s St,5,43,11,1,35,drizzle
+2026-11-21,08:20,O’Connell St / Abbey St,5,49,4,3,32,dry
+2026-11-21,08:25,O’Connell St / Abbey St,5,33,4,2,10,dry
+2026-11-21,08:30,Dame St / S. Great George’s St,5,59,7,2,33,rain
+2026-11-21,08:35,O’Connell St / Abbey St,5,16,6,5,35,rain
+2026-11-21,08:40,O’Connell St / Abbey St,5,40,9,4,34,dry
+2026-11-21,08:45,O’Connell St / Abbey St,5,37,4,1,39,drizzle
+2026-11-22,08:00,Dame St / S. Great George’s St,5,53,1,6,1,dry
+2026-11-22,08:05,O’Connell St / Abbey St,5,60,8,5,13,drizzle
+2026-11-22,08:10,Dame St / S. Great George’s St,5,39,0,3,40,drizzle
+2026-11-22,08:15,Dame St / S. Great George’s St,5,41,9,3,15,drizzle
+2026-11-22,08:20,Dame St / S. Great George’s St,5,19,14,0,3,dry
+2026-11-22,08:25,Dame St / S. Great George’s St,5,26,15,3,13,rain
+2026-11-22,08:30,O’Connell St / Abbey St,5,20,10,5,22,rain
+2026-11-22,08:35,O’Connell St / Abbey St,5,48,11,4,35,dry
+2026-11-22,08:40,Dame St / S. Great George’s St,5,15,14,0,17,rain
+2026-11-22,08:45,O’Connell St / Abbey St,5,9,3,0,18,rain
+2026-11-23,08:00,Dame St / S. Great George’s St,5,15,5,6,20,drizzle
+2026-11-23,08:05,Dame St / S. Great George’s St,5,12,5,3,32,rain
+2026-11-23,08:10,Dame St / S. Great George’s St,5,56,9,3,1,dry
+2026-11-23,08:15,Dame St / S. Great George’s St,5,32,14,1,13,drizzle
+2026-11-23,08:20,Dame St / S. Great George’s St,5,3,1,2,31,drizzle
+2026-11-23,08:25,Dame St / S. Great George’s St,5,18,0,6,6,rain
+2026-11-23,08:30,O’Connell St / Abbey St,5,56,8,5,23,rain
+2026-11-23,08:35,Dame St / S. Great George’s St,5,2,12,0,36,drizzle
+2026-11-23,08:40,O’Connell St / Abbey St,5,23,9,0,24,drizzle
+2026-11-23,08:45,Dame St / S. Great George’s St,5,48,8,6,39,drizzle
+2026-11-24,08:00,O’Connell St / Abbey St,5,8,3,3,23,rain
+2026-11-24,08:05,Dame St / S. Great George’s St,5,48,4,1,38,drizzle
+2026-11-24,08:10,Dame St / S. Great George’s St,5,32,1,0,2,dry
+2026-11-24,08:15,Dame St / S. Great George’s St,5,51,15,4,29,dry
+2026-11-24,08:20,O’Connell St / Abbey St,5,20,10,1,25,drizzle
+2026-11-24,08:25,Dame St / S. Great George’s St,5,37,10,4,32,drizzle
+2026-11-24,08:30,Dame St / S. Great George’s St,5,45,9,3,1,rain
+2026-11-24,08:35,Dame St / S. Great George’s St,5,43,3,3,37,rain
+2026-11-24,08:40,O’Connell St / Abbey St,5,38,15,2,37,drizzle
+2026-11-24,08:45,O’Connell St / Abbey St,5,46,1,4,30,dry
+2026-11-25,08:00,Dame St / S. Great George’s St,5,9,7,0,36,drizzle
+2026-11-25,08:05,O’Connell St / Abbey St,5,12,0,3,20,rain
+2026-11-25,08:10,O’Connell St / Abbey St,5,26,6,3,32,drizzle
+2026-11-25,08:15,Dame St / S. Great George’s St,5,55,1,5,8,drizzle
+2026-11-25,08:20,O’Connell St / Abbey St,5,35,10,5,30,drizzle
+2026-11-25,08:25,Dame St / S. Great George’s St,5,20,5,3,34,rain
+2026-11-25,08:30,Dame St / S. Great George’s St,5,43,8,4,30,dry
+2026-11-25,08:35,O’Connell St / Abbey St,5,17,9,1,19,rain
+2026-11-25,08:40,O’Connell St / Abbey St,5,44,15,2,30,rain
+2026-11-25,08:45,Dame St / S. Great George’s St,5,18,3,4,34,rain
+2026-11-26,08:00,Dame St / S. Great George’s St,5,52,11,6,9,rain
+2026-11-26,08:05,O’Connell St / Abbey St,5,18,2,2,28,drizzle
+2026-11-26,08:10,Dame St / S. Great George’s St,5,47,15,1,12,drizzle
+2026-11-26,08:15,Dame St / S. Great George’s St,5,59,8,1,6,drizzle
+2026-11-26,08:20,O’Connell St / Abbey St,5,15,1,5,33,dry
+2026-11-26,08:25,O’Connell St / Abbey St,5,3,3,3,21,drizzle
+2026-11-26,08:30,Dame St / S. Great George’s St,5,6,4,0,35,dry
+2026-11-26,08:35,Dame St / S. Great George’s St,5,41,15,3,12,rain
+2026-11-26,08:40,Dame St / S. Great George’s St,5,18,1,6,5,drizzle
+2026-11-26,08:45,O’Connell St / Abbey St,5,34,1,1,26,dry
+2026-11-27,08:00,O’Connell St / Abbey St,5,53,12,6,31,dry
+2026-11-27,08:05,Dame St / S. Great George’s St,5,56,1,0,19,drizzle
+2026-11-27,08:10,O’Connell St / Abbey St,5,59,10,2,29,drizzle
+2026-11-27,08:15,Dame St / S. Great George’s St,5,56,4,6,32,rain
+2026-11-27,08:20,Dame St / S. Great George’s St,5,12,3,2,10,drizzle
+2026-11-27,08:25,Dame St / S. Great George’s St,5,41,8,5,11,dry
+2026-11-27,08:30,Dame St / S. Great George’s St,5,50,9,4,12,dry
+2026-11-27,08:35,Dame St / S. Great George’s St,5,52,13,4,20,dry
+2026-11-27,08:40,Dame St / S. Great George’s St,5,42,3,1,8,rain
+2026-11-27,08:45,Dame St / S. Great George’s St,5,59,7,0,16,rain
+2026-11-28,08:00,O’Connell St / Abbey St,5,28,8,2,19,drizzle
+2026-11-28,08:05,O’Connell St / Abbey St,5,16,11,5,15,dry
+2026-11-28,08:10,O’Connell St / Abbey St,5,29,9,1,25,drizzle
+2026-11-28,08:15,Dame St / S. Great George’s St,5,44,3,5,18,rain
+2026-11-28,08:20,O’Connell St / Abbey St,5,14,4,3,9,rain
+2026-11-28,08:25,Dame St / S. Great George’s St,5,26,15,6,34,drizzle
+2026-11-28,08:30,O’Connell St / Abbey St,5,48,7,5,38,dry
+2026-11-28,08:35,Dame St / S. Great George’s St,5,33,11,0,36,dry
+2026-11-28,08:40,O’Connell St / Abbey St,5,53,6,4,34,dry
+2026-11-28,08:45,O’Connell St / Abbey St,5,20,14,0,13,drizzle
+2026-11-29,08:00,Dame St / S. Great George’s St,5,5,14,6,3,rain
+2026-11-29,08:05,O’Connell St / Abbey St,5,32,13,3,36,dry
+2026-11-29,08:10,Dame St / S. Great George’s St,5,43,9,5,1,rain
+2026-11-29,08:15,Dame St / S. Great George’s St,5,52,0,5,13,drizzle
+2026-11-29,08:20,O’Connell St / Abbey St,5,2,13,2,4,drizzle
+2026-11-29,08:25,O’Connell St / Abbey St,5,59,2,3,2,rain
+2026-11-29,08:30,Dame St / S. Great George’s St,5,11,4,6,26,rain
+2026-11-29,08:35,Dame St / S. Great George’s St,5,28,12,3,5,drizzle
+2026-11-29,08:40,O’Connell St / Abbey St,5,41,11,0,11,drizzle
+2026-11-29,08:45,Dame St / S. Great George’s St,5,33,4,5,14,dry
+2026-11-30,08:00,O’Connell St / Abbey St,5,19,14,5,34,rain
+2026-11-30,08:05,Dame St / S. Great George’s St,5,52,7,1,29,rain
+2026-11-30,08:10,O’Connell St / Abbey St,5,17,6,5,7,dry
+2026-11-30,08:15,Dame St / S. Great George’s St,5,39,0,1,13,dry
+2026-11-30,08:20,O’Connell St / Abbey St,5,38,1,3,38,drizzle
+2026-11-30,08:25,O’Connell St / Abbey St,5,15,1,3,28,dry
+2026-11-30,08:30,O’Connell St / Abbey St,5,48,1,1,32,rain
+2026-11-30,08:35,O’Connell St / Abbey St,5,52,10,4,38,drizzle
+2026-11-30,08:40,Dame St / S. Great George’s St,5,15,9,1,33,dry
+2026-11-30,08:45,Dame St / S. Great George’s St,5,19,8,0,35,drizzle
+2026-12-01,08:00,O’Connell St / Abbey St,5,40,13,4,31,dry
+2026-12-01,08:05,Dame St / S. Great George’s St,5,60,12,6,33,rain
+2026-12-01,08:10,Dame St / S. Great George’s St,5,26,4,2,24,dry
+2026-12-01,08:15,Dame St / S. Great George’s St,5,15,7,2,9,rain
+2026-12-01,08:20,O’Connell St / Abbey St,5,35,13,3,35,drizzle
+2026-12-01,08:25,O’Connell St / Abbey St,5,24,7,2,13,rain
+2026-12-01,08:30,O’Connell St / Abbey St,5,59,14,6,23,dry
+2026-12-01,08:35,O’Connell St / Abbey St,5,3,8,3,38,drizzle
+2026-12-01,08:40,O’Connell St / Abbey St,5,55,2,1,37,drizzle
+2026-12-01,08:45,O’Connell St / Abbey St,5,30,6,6,21,rain
