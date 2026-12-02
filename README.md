@@ -40,11 +40,11 @@ One row is one timed observation. Dates and times use local Dublin time.
 | `date` | Date, `YYYY-MM-DD` | The day you counted. |
 | `start_time` | Time, `HH:MM` | The local start time in 24-hour format. |
 | `location` | Text | The same name for the same counting spot. |
-| `duration_minutes` | Minutes, 1–60 | How long you counted. Aim for five minutes. |
-| `cars` | Whole number, 0–10,000 | Passenger cars crossing the line. Leave vans, lorries and motorcycles out of this count. |
-| `bikes` | Whole number, 0–10,000 | Bicycles and e-bikes crossing the line. |
-| `buses` | Whole number, 0–10,000 | Buses crossing the line. Count each bus once. |
-| `pedestrians` | Whole number, 0–10,000 | People walking across the line, including people pushing bikes. |
+| `duration_minutes` | Minutes, 1 to 60 | How long you counted. Aim for five minutes. |
+| `cars` | Whole number, 0 to 10,000 | Passenger cars crossing the line. Leave vans, lorries and motorcycles out of this count. |
+| `bikes` | Whole number, 0 to 10,000 | Bicycles and e-bikes crossing the line. |
+| `buses` | Whole number, 0 to 10,000 | Buses crossing the line. Count each bus once. |
+| `pedestrians` | Whole number, 0 to 10,000 | People walking across the line, including people pushing bikes. |
 | `weather` | `dry`, `rain`, `drizzle` or `snow` | What you observed when the count started. Use `dry` when there is no precipitation. |
 | `notes` | Optional text | Anything unusual, including a change in weather or a disruption. |
 
@@ -91,4 +91,4 @@ Run the tests with `python -m unittest discover -s tests -v`.
 
 - [Python CSV](https://docs.python.org/3/library/csv.html), [SQLite](https://docs.python.org/3/library/sqlite3.html), [pandas](https://pandas.pydata.org/docs/) and [Matplotlib](https://matplotlib.org/stable/users/index.html).
 - [Dublin City Council's junction catalogue](https://data.smartdublin.ie/dataset/traffic-signals-and-scats-sites-locations-dcc) gives the locations used in the browser demo.
-- OpenAI Codex helped with the code, interface design, tests and documentation.
+- An AI coding assistant helped with the code, interface design, tests and documentation.

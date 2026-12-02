@@ -67,7 +67,6 @@ def rates_by(frame: pd.DataFrame, column: str) -> pd.DataFrame:
 
 
 def summary_text(frame: pd.DataFrame) -> str:
-    """Summarise the selected observations without inventing conclusions."""
     if frame.empty:
         return "No observations match. Add a count or change your filters."
     minutes = frame["duration_minutes"].sum()

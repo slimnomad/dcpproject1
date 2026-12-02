@@ -24,7 +24,6 @@ def iso_date(value: str) -> str:
 
 
 def parser() -> argparse.ArgumentParser:
-    """Describe command-line operations and optional filtering."""
     cli = argparse.ArgumentParser(description="Record and explore manually counted traffic.")
     cli.add_argument("--csv", type=Path, default=ROOT / "data" / "observations.csv",
                      help="Observation CSV (default: project data/observations.csv)")

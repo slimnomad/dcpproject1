@@ -426,7 +426,6 @@ class TrackerHandler(BaseHTTPRequestHandler):
             db = self.server.db_path if mode == "real" else self.server.demo_db
             all_rows = load_frame(db)
             frame = load_frame(db, filters) if any(filters.values()) else all_rows
-        # The heading above the filters always describes the current selection.
         metadata = ""
         if not all_rows.empty:
             windows = len(all_rows)
