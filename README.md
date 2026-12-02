@@ -1,102 +1,66 @@
 # Traffic Tracker
 
-Traffic Tracker is a small Python app for keeping a log of traffic counts. Enter the cars, bikes, buses and pedestrians you counted, then use the browser to compare times, locations and weather.
+A small Tkinter app for logging traffic counts and comparing them by time, location and weather. It uses SQLite for queries and pandas and Matplotlib for charts. [Data Centric Programming 2026 assignment brief](https://github.com/skooter500/dcp26-assignment/blob/main/dataset_assignment.md)
 
-This is a Data Centric Programming 2026 project. [Assignment brief](https://github.com/skooter500/dcp26-assignment/blob/main/dataset_assignment.md)
+## Run the app
 
-## Quick start
-
-From the repository folder, using Python 3.11 or newer:
+Use Python 3.11 or newer with Tkinter. Run `python -m tkinter` to check that Tkinter opens a test window, then close it.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-python web.py
+python app.py
 ```
 
-Open [the tracker](http://127.0.0.1:8765/). The first screen shows the demo. Use **Your observations** to see your own log, or **Add observation** to record a count. The **Analysis** tab uses the same date, location and weather filters as the table.
+Choose **Add count** to record an observation. Select or type a location and choose a weather condition, then click **Apply filters**. **Charts** shows the currently displayed counts. Switch the **Data** menu to **Demo data** to try the filters and charts with 450 labelled example rows.
 
-For the terminal menu, run `python main.py`. To check a CSV you edited by hand, run `python main.py import`. To save the four Matplotlib charts as PNGs, run `python main.py charts` after you have recorded observations.
+## Collection method
 
-## Questions
+Pick a safe spot with a fixed counting line. Count crossings for five minutes and record the time, location and weather at the start. Tally each direction consistently. Record the setup, any changes and any measurement issues in [the collection diary](collection_diary.csv). Leave out incomplete counts and note what happened.
 
-1. At which locations and times do cars, bikes and buses pass most often?
-2. Where do bikes make up the largest share of the counted traffic?
-3. How many pedestrians pass per minute in dry and wet conditions?
-
-## Collecting observations
-
-Pick a spot where you can see a fixed counting line safely. Record the line and directions counted in [the collection diary](collection_diary.csv) and use the same setup each time. Set a five-minute timer and tally each crossing once. A return trip counts as a new crossing. Note the weather at the start. If you lose track, record what happened in the diary and leave out the incomplete count.
-
-Save the counts on the day you collect them. Commit the CSV and diary that day. Take photos of the collection setup or your tally sheet for the README.
+Record and commit counts on the day you collect them. The app saves your counts to [`data/observations.csv`](data/observations.csv) and uses that file to rebuild its local SQLite database. Reopen the app after editing the CSV by hand. Keep the header and quote any field containing a comma.
 
 ## Data dictionary
 
-One row is one timed observation. Dates and times use local Dublin time.
+One row is one timed observation. Use local Dublin time.
 
-| Column | Type or unit | What to write |
-| --- | --- | --- |
-| `date` | Date, `YYYY-MM-DD` | The day you counted. |
-| `start_time` | Time, `HH:MM` | The local start time in 24-hour format. |
-| `location` | Text | The same name for the same counting spot. |
-| `duration_minutes` | Minutes, 1 to 60 | How long you counted. Aim for five minutes. |
-| `cars` | Whole number, 0 to 10,000 | Passenger cars crossing the line. Leave vans, lorries and motorcycles out of this count. |
-| `bikes` | Whole number, 0 to 10,000 | Bicycles and e-bikes crossing the line. |
-| `buses` | Whole number, 0 to 10,000 | Buses crossing the line. Count each bus once. |
-| `pedestrians` | Whole number, 0 to 10,000 | People walking across the line, including people pushing bikes. |
-| `weather` | `dry`, `rain`, `drizzle` or `snow` | What you observed when the count started. Use `dry` when there is no precipitation. |
-| `notes` | Optional text | Anything unusual, including a change in weather or a disruption. |
+| Column | What to enter |
+| --- | --- |
+| `date` | Date in `YYYY-MM-DD` format. |
+| `start_time` | Local start time in `HH:MM` format. |
+| `location` | A consistent name for the counting spot. |
+| `duration_minutes` | Minutes counted, from 1 to 60. Aim for five. |
+| `cars` | Number of passenger cars crossing the line. |
+| `bikes` | Number of bicycles and e-bikes crossing the line. |
+| `buses` | Number of buses crossing the line. |
+| `pedestrians` | Number of people walking across the line, including people pushing bikes. |
+| `weather` | `dry`, `rain`, `drizzle` or `snow` at the start of the count. |
+| `notes` | Optional details about the session. |
 
-Enter `0` if you counted none. A blank count means the row needs correcting. If editing the CSV directly, keep its header and quote any field that contains a comma.
+Use a whole number for each count. Enter `0` when you counted none.
 
-## How it works
+## Questions and findings
 
-[`data/observations.csv`](data/observations.csv) is the collection log. The app checks dates, counts and duplicate entries before loading SQLite. The database is rebuilt from the CSV and kept out of Git. [Example SQL queries](sql/queries.sql) show how counts are grouped and filtered.
+1. How does traffic vary by time and location?
+2. How many pedestrians pass per minute under different weather conditions?
+3. How do car and bicycle rates vary together?
 
-pandas reads the selected records from SQLite. The charts use Matplotlib. Rates divide the total count by the total time spent observing. In the app, **road users** means cars, bikes and buses combined. Pedestrian rates are shown separately.
+Findings are pending collection. The charts combine cars, bikes and buses as **road users**. The weather chart divides total pedestrians by total minutes for each weather condition.
 
-## Demo data and commit history
+## Photos and reflection
 
-The browser demo generates 84 example observations at two named Dublin junctions. The terminal demo (`python demo.py`) uses [a separate CSV of 450 generated records](data/synthetic_observations.csv). These are examples for trying the software. The submitted dataset needs to come from your own counts, as specified in the assignment brief.
+Collection photos and reflections are pending.
 
-The [initial project commit](https://github.com/slimnomad/dcpproject1/commit/a718d4fae6ac79c44c3d71cba2fc6468fba93335) documents how the demo history was prepared. The collection CSV and diary currently contain only their headers.
-
-## Findings
-
-Pending collection. Use the actual observation counts and time spent at each location when answering the three questions. Note gaps, uneven sampling and any other limits on the comparison.
-
-## Photos and screenshots
-
-Collection photos are pending. The app screenshots below show demo data.
-
-**Observations**
-
-![Traffic Tracker observations page with date, location and weather filters above the demo counts table](photos/tracker-observations.png)
-
-**Analysis**
-
-![Traffic Tracker analysis page with a traffic chart over time, rates by location and a pedestrian chart by weather](photos/tracker-analysis.png)
-
-## Reflection on collection
-
-- **What I learned:** Pending collection and review.
-- **What I am most proud of:** Pending the final write-up.
+![Tkinter tracker showing the demo observation table and its location and weather filters](photos/tkinter-demo.jpg)
 
 ## Project files
 
-| File | Purpose |
-| --- | --- |
-| [`web.py`](web.py) and [`web/`](web/) | Browser app, HTML and styles. |
-| [`main.py`](main.py) | Terminal menu and commands. |
-| [`traffic_tracker/`](traffic_tracker/) | CSV validation, SQLite loading, analysis and demo generation. |
-| [`sql/`](sql/) | Database schema and example queries. |
-| [`tests/`](tests/) | Checks for CSV validation, database loading, filtering and charts. |
+- `app.py` opens the desktop window and handles the table, filters and entry form.
+- `traffic_tracker/storage.py` validates the CSV and loads it into SQLite using `sql/schema.sql`.
+- `traffic_tracker/analysis.py` queries SQLite and builds the charts. `sql/queries.sql` contains example queries.
+- `tests/test_tracker.py` checks validation, database loading and charts. Run it with `python -m unittest discover -s tests -v`.
 
-Run the tests with `python -m unittest discover -s tests -v`.
+## Demo data and references
 
-## References and assistance
+The [demo CSV](data/synthetic_observations.csv) contains generated example counts labelled with two Dublin junctions. The [initial project commit](https://github.com/slimnomad/dcpproject1/commit/a718d4fae6ac79c44c3d71cba2fc6468fba93335) documents how the demo history was prepared.
 
-- [Python CSV](https://docs.python.org/3/library/csv.html), [SQLite](https://docs.python.org/3/library/sqlite3.html), [pandas](https://pandas.pydata.org/docs/) and [Matplotlib](https://matplotlib.org/stable/users/index.html).
-- [Dublin City Council's junction catalogue](https://data.smartdublin.ie/dataset/traffic-signals-and-scats-sites-locations-dcc) gives the locations used in the browser demo.
-- An AI coding assistant helped with the code, interface design, tests and documentation.
+References for [Tkinter](https://docs.python.org/3/library/tkinter.html), [SQLite](https://docs.python.org/3/library/sqlite3.html), [pandas](https://pandas.pydata.org/docs/) and [Matplotlib](https://matplotlib.org/stable/users/index.html). An AI coding assistant helped with the code and documentation.

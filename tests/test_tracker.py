@@ -5,12 +5,11 @@ import io
 import sqlite3
 import tempfile
 import unittest
-from contextlib import closing, redirect_stdout, redirect_stderr
+from contextlib import closing
 from pathlib import Path
-from unittest.mock import patch
 
-from main import main
-from traffic_tracker.analysis import create_charts, load_frame, rates_by, summary_text
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from traffic_tracker.analysis import build_figure, load_frame, rates_by
 from traffic_tracker.storage import (
     FIELDS, add_observation, initialise_csv, read_observations,
     sync_database, validate_observation,
@@ -40,13 +39,6 @@ class TrackerTests(unittest.TestCase):
             writer = csv.DictWriter(handle, fieldnames=FIELDS)
             writer.writeheader()
             writer.writerows(rows)
-
-    def run_cli(self, *arguments, inputs=None):
-        output = io.StringIO()
-        with redirect_stdout(output), redirect_stderr(output):
-            with patch("builtins.input", side_effect=inputs or []):
-                result = main(["--csv", str(self.csv), "--db", str(self.db), *arguments])
-        return result, output.getvalue()
 
     def test_invalid_measurements_are_rejected(self):
         cases = (
@@ -99,8 +91,7 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(sync_database(self.csv, self.db), 0)
         frame = load_frame(self.db)
         self.assertTrue(frame.empty)
-        self.assertIn("No observations", summary_text(frame))
-        self.assertEqual(create_charts(frame, self.root / "charts"), [])
+        self.assertIsNone(build_figure(frame))
         initialise_csv(self.csv)
         self.assertEqual(read_observations(self.csv), [])
 
@@ -160,41 +151,17 @@ class TrackerTests(unittest.TestCase):
     def test_zero_traffic_has_no_invented_bike_percentage(self):
         self.write_rows([fixture(cars="0", bikes="0", buses="0", pedestrians="0")])
         sync_database(self.csv, self.db)
-        self.assertIn("N/A", summary_text(load_frame(self.db)))
+        grouped = rates_by(load_frame(self.db), "location")
+        self.assertTrue(grouped["bike_share_percent"].isna().all())
 
-    def test_cli_add_then_filtered_summary(self):
-        raw = fixture(notes="")
-        result, output = self.run_cli("add", inputs=[str(raw[field]) for field in FIELDS])
-        self.assertEqual(result, 0, output)
-        self.assertEqual(len(read_observations(self.csv)), 1)
-        result, output = self.run_cli("summary", "--weather", "dry")
-        self.assertEqual(result, 0, output)
-        self.assertIn("1 observation windows", output)
-
-    def test_cli_invalid_filters_and_bad_csv_fail_cleanly(self):
-        result, output = self.run_cli("list", "--from-date", "2000-01-02", "--to-date", "2000-01-01")
-        self.assertEqual(result, 1)
-        self.assertIn("cannot be after", output)
-        self.write_rows([fixture(cars="-1")])
-        result, output = self.run_cli("import")
-        self.assertEqual(result, 1)
-        self.assertIn("CSV line 2", output)
-
-    def test_menu_recovers_from_invalid_input(self):
-        result, output = self.run_cli("menu", inputs=["bad", "2", "5", "", "", "bad date", "", "0"])
-        self.assertEqual(result, 0, output)
-        self.assertIn("Choose a number", output)
-        self.assertIn("No observations", output)
-        self.assertIn("YYYY-MM-DD", output)
-
-    def test_single_zero_count_observation_produces_four_pngs(self):
+    def test_single_zero_count_observation_renders_chart_figure(self):
         self.write_rows([fixture(cars="0", bikes="0", buses="0", pedestrians="0")])
         sync_database(self.csv, self.db)
-        paths = create_charts(load_frame(self.db), self.root / "charts")
-        self.assertEqual(len(paths), 4)
-        for path in paths:
-            self.assertEqual(path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
-            self.assertGreater(path.stat().st_size, 1000)
+        figure = build_figure(load_frame(self.db))
+        self.assertEqual(len(figure.axes), 4)
+        output = io.BytesIO()
+        FigureCanvasAgg(figure).print_png(output)
+        self.assertTrue(output.getvalue().startswith(b"\x89PNG\r\n\x1a\n"))
 
 
 if __name__ == "__main__":
