@@ -60,7 +60,7 @@ pandas reads the selected records from SQLite. The charts use Matplotlib. Rates 
 
 The browser demo generates 84 example observations at two named Dublin junctions. The terminal demo (`python demo.py`) uses [a separate CSV of 450 generated records](data/synthetic_observations.csv). These are examples for trying the software. The submitted dataset needs to come from your own counts, as specified in the assignment brief.
 
-The first 45 commits, dated 18 October to 1 December 2026, form a reconstructed demo history. Their dates were assigned artificially. The collection CSV and diary currently contain only their headers.
+The [initial project commit](https://github.com/slimnomad/dcpproject1/commit/a718d4fae6ac79c44c3d71cba2fc6468fba93335) documents how the demo history was prepared. The collection CSV and diary currently contain only their headers.
 
 ## Findings
 
