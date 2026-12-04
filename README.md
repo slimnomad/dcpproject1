@@ -7,6 +7,7 @@ A small desktop app for logging how many cars pass while walking to Lidl or Cent
 1. On average?, which destination has more cars per walk.
 2. How do the counts vary from one walk to the next?
 3. What range of car counts is usually most typical?
+4. Does the number of cars I see on a walk vary with my mood?
 
 ## Data dictionary
 
