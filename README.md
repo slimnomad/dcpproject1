@@ -45,7 +45,7 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ## How it works
 
-`app.py` provides the Tkinter form, table and buttons. `storage.py` checks input, saves each change to `car_counts.sqlite3` and exports the CSV. `summary.py` uses pandas to calculate statistics and Matplotlib to draw the charts. The database is stored beside the app and stays there between runs.
+`app.py` runs the Tkinter window, calculates statistics with pandas and draws the charts with Matplotlib. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. The database sits beside the app and keeps the records between runs.
 
 The first run adds 41 simulated walks across about four weeks. SQLite records that this setup has run. Deleting all records leaves an empty database when reopened. Editing a starter row keeps its `Simulated` label.
 
