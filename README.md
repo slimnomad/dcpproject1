@@ -19,7 +19,6 @@ One row is one walk. Record the date and time you set off, the destination and t
 | Destination | Lidl or Centra |
 | Cars | The number of cars seen, as a whole number of zero or more |
 | Notes | Optional details such as roadworks or a change to the route |
-| Source | `Simulated` for starter rows or `Observed` for rows added in the app |
 
 ## Run the app
 
@@ -32,13 +31,13 @@ python3 app.py
 
 In **Records**, choose a destination, enter the car count and click **Add Record**. The date and time start at the current local time and can be changed. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons ask for confirmation.
 
-The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows with their source labels.
+The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows and identifies the simulated walks in the export.
 
 ## Screenshots
 
 ### Records
 
-![Tkinter entry form and saved walks, with the starter rows marked Simulated](images/records.png)
+![Tkinter entry form and table of simulated walks](images/records.png)
 
 ### Statistics
 

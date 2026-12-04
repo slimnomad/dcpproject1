@@ -28,7 +28,6 @@ COLUMNS = {
     "destination": ("Destination", 110),
     "cars": ("Cars", 70),
     "notes": ("Notes", 335),
-    "source": ("Source", 105),
 }
 
 
