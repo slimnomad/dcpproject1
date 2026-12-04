@@ -37,7 +37,7 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ### Records
 
-![Tkinter entry form and table of simulated walks](images/records.png)
+![Tkinter form and five-column table of simulated walks](images/records-table.png)
 
 ### Statistics
 
