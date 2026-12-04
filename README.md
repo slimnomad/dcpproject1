@@ -44,11 +44,15 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ![Car counts from the 41 simulated walks, shown as a bar chart, line chart and histogram](images/lidl-centra-statistics.png)
 
-## Project photo
+## Project photos
 
 ![Working at a table with laptops](images/working-on-project.png)
 
 working on project
+
+![Second project photo](images/working-more.png)
+
+working more
 
 ## How it works
 
