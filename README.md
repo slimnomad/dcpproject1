@@ -58,7 +58,7 @@ working more
 
 `app.py` runs the Tkinter window, finds statistics with pandas and draws the charts with Matplotlib, and `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV, to a significant degree. Indeed, the database sits beside the app and keeps the entries between runs.
 
-Across about four weeks, the first run adds 41 simulated walks with example moods, in real-world scenarios. Indeed, SQLite is recording that this setup has run. Editing a starter row keeps its `Simulated` label, and yet, then again, and deleting all entries leaves an empty database when reopened, broadly speaking.
+Across about four weeks, the first run adds 41 simulated walks with example moods, in real-world scenarios. SQLite uses its database version to remember that setup has run. Editing a starter row keeps its simulated label in the database and CSV export, and deleting all entries leaves an empty database when reopened.
 
 The SQLite query is comparing the two routes employing the saved counts.
 

@@ -9,6 +9,8 @@ DESTINATIONS = ("Lidl", "Centra")
 MOODS = ("Good", "Mid", "Bad")
 CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes", "mood")
 MAX_CARS = 2**63 - 1
+SIMULATED_TAG = "[Simulated] "
+NOTE_ESCAPE = "\\"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS records (
@@ -19,10 +21,6 @@ CREATE TABLE IF NOT EXISTS records (
     cars INTEGER NOT NULL CHECK (typeof(cars) = 'integer' AND cars >= 0),
     notes TEXT NOT NULL DEFAULT '',
     mood TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS metadata (
-    key TEXT PRIMARY KEY,
-    value TEXT NOT NULL
 );
 """
 
@@ -71,45 +69,78 @@ SIMULATED_COUNTS = (
 )
 
 
+def _encode_notes(notes, simulated=False):
+    if simulated:
+        return SIMULATED_TAG + notes
+    # Escape observed notes that would otherwise be read as a tag or an escape.
+    if notes.startswith((SIMULATED_TAG, NOTE_ESCAPE)):
+        return NOTE_ESCAPE + notes
+    return notes
+
+
+def _decode_notes(notes):
+    if notes.startswith(SIMULATED_TAG):
+        return notes[len(SIMULATED_TAG):], True
+    if notes.startswith(NOTE_ESCAPE):
+        return notes[len(NOTE_ESCAPE):], False
+    return notes, False
+
+
+def _has_table(db, name):
+    return db.execute(
+        "SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = ?", (name,)
+    ).fetchone() is not None
+
+
+def _migrate_notes(db, has_source, has_metadata):
+    if has_source:
+        flagged = db.execute("SELECT id FROM records WHERE source = 'Simulated'")
+    elif has_metadata:
+        flagged = db.execute(
+            """SELECT id FROM records WHERE EXISTS (
+                   SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
+               )"""
+        )
+    else:
+        flagged = ()
+    simulated_ids = {row["id"] for row in flagged}
+    updates = []
+    for row in db.execute("SELECT id, notes FROM records"):
+        notes = _encode_notes(row["notes"], row["id"] in simulated_ids)
+        if notes != row["notes"]:
+            updates.append((notes, row["id"]))
+    db.executemany("UPDATE records SET notes = ? WHERE id = ?", updates)
+
+
 def open_database(path):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     try:
         with db:
-            db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
+            db.execute("BEGIN IMMEDIATE")
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            had_records = _has_table(db, "records")
+            has_metadata = _has_table(db, "metadata")
+            db.execute(SCHEMA)
             columns = {column["name"] for column in db.execute("PRAGMA table_info(records)")}
-            legacy = "source" in columns
-            if legacy:
-                db.execute("DELETE FROM metadata WHERE key GLOB 'simulated:*'")
-                db.execute(
-                    """INSERT INTO metadata (key, value)
-                       SELECT 'simulated:' || id, '1' FROM records WHERE source = 'Simulated'"""
-                )
+            has_source = "source" in columns
+            if had_records and (version == 0 or has_source or has_metadata):
+                _migrate_notes(db, has_source, has_metadata)
+            if has_source:
                 db.execute("ALTER TABLE records DROP COLUMN source")
             if "mood" not in columns:
                 db.execute("ALTER TABLE records ADD COLUMN mood TEXT NOT NULL DEFAULT ''")
-
-            marker = db.execute("INSERT OR IGNORE INTO metadata VALUES ('starter_records', '1')")
-            if marker.rowcount and not legacy:
-                for record in SIMULATED_COUNTS:
-                    result = db.execute(
-                        "INSERT INTO records (date, time, destination, cars) VALUES (?, ?, ?, ?)",
-                        record,
-                    )
-                    db.execute("INSERT INTO metadata VALUES (?, '1')", (f"simulated:{result.lastrowid}",))
-
-            mood_marker = db.execute("INSERT OR IGNORE INTO metadata VALUES ('starter_moods', '1')")
-            if mood_marker.rowcount:
-                blank_rows = db.execute(
-                    """SELECT id FROM records WHERE mood = '' AND EXISTS (
-                           SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
-                       ) ORDER BY id"""
-                ).fetchall()
-                moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(blank_rows))
+            if has_metadata:
+                db.execute("DROP TABLE metadata")
+            if not had_records and not has_metadata and version == 0:
+                moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(SIMULATED_COUNTS))
                 db.executemany(
-                    "UPDATE records SET mood = ? WHERE id = ?",
-                    ((mood, row["id"]) for mood, row in zip(moods, blank_rows)),
+                    """INSERT INTO records (date, time, destination, cars, notes, mood)
+                       VALUES (?, ?, ?, ?, ?, ?)""",
+                    ((*row, SIMULATED_TAG, mood) for row, mood in zip(SIMULATED_COUNTS, moods)),
                 )
+            if version == 0:
+                db.execute("PRAGMA user_version = 1")
     except sqlite3.Error:
         db.close()
         raise
@@ -141,30 +172,36 @@ def validate_record(date_text, time_text, destination, cars_text, notes, mood=""
 
 
 def fetch_records(db):
-    return db.execute(
-        """SELECT records.*, EXISTS (
-               SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
-           ) AS simulated
-           FROM records ORDER BY date DESC, time DESC, id DESC"""
-    ).fetchall()
+    records = []
+    for row in db.execute("SELECT * FROM records ORDER BY date DESC, time DESC, id DESC"):
+        record = dict(row)
+        record["notes"], record["simulated"] = _decode_notes(record["notes"])
+        records.append(record)
+    return records
 
 
 def add_record(db, record):
+    date_text, time_text, destination, cars, notes, mood = record
     with db:
         result = db.execute(
             """INSERT INTO records (date, time, destination, cars, notes, mood)
                VALUES (?, ?, ?, ?, ?, ?)""",
-            record,
+            (date_text, time_text, destination, cars, _encode_notes(notes), mood),
         )
     return result.lastrowid
 
 
 def edit_record(db, record_id, record):
+    date_text, time_text, destination, cars, notes, mood = record
     with db:
+        current = db.execute("SELECT notes FROM records WHERE id = ?", (record_id,)).fetchone()
+        if current is None:
+            raise ValueError("That record no longer exists.")
+        _, simulated = _decode_notes(current["notes"])
         result = db.execute(
             """UPDATE records SET date = ?, time = ?, destination = ?, cars = ?, notes = ?, mood = ?
                WHERE id = ?""",
-            (*record, record_id),
+            (date_text, time_text, destination, cars, _encode_notes(notes, simulated), mood, record_id),
         )
         if result.rowcount == 0:
             raise ValueError("That record no longer exists.")
@@ -175,13 +212,11 @@ def delete_record(db, record_id):
         result = db.execute("DELETE FROM records WHERE id = ?", (record_id,))
         if result.rowcount == 0:
             raise ValueError("That record no longer exists.")
-        db.execute("DELETE FROM metadata WHERE key = 'simulated:' || CAST(? AS INTEGER)", (record_id,))
 
 
 def delete_all_records(db):
     with db:
         db.execute("DELETE FROM records")
-        db.execute("DELETE FROM metadata WHERE key GLOB 'simulated:*'")
 
 
 def export_csv(path, rows):
