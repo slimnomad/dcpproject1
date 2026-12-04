@@ -34,6 +34,16 @@ In **Records**, choose a destination, enter the car count and click **Add Record
 
 The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows with their source labels.
 
+## Screenshots
+
+### Records
+
+![Tkinter entry form and saved walks, with the starter rows marked Simulated](images/records.png)
+
+### Statistics
+
+![Car counts from the 41 simulated walks, shown as a bar chart, line chart and histogram](images/statistics.png)
+
 ## How it works
 
 `app.py` provides the Tkinter form, table and buttons. `storage.py` checks input, saves each change to `car_counts.sqlite3` and exports the CSV. `summary.py` uses pandas to calculate statistics and Matplotlib to draw the charts. The database is stored beside the app and stays there between runs.
