@@ -94,22 +94,47 @@ def _has_table(db, name):
 
 def _migrate_notes(db, has_source, has_metadata):
     if has_source:
-        flagged = db.execute("SELECT id FROM records WHERE source = 'Simulated'")
+        simulated_rows = db.execute("SELECT id FROM records WHERE source = 'Simulated'")
     elif has_metadata:
-        flagged = db.execute(
+        simulated_rows = db.execute(
             """SELECT id FROM records WHERE EXISTS (
                    SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
                )"""
         )
     else:
-        flagged = ()
-    simulated_ids = {row["id"] for row in flagged}
+        simulated_rows = ()
+    simulated_ids = {row["id"] for row in simulated_rows}
+
     updates = []
     for row in db.execute("SELECT id, notes FROM records"):
-        notes = _encode_notes(row["notes"], row["id"] in simulated_ids)
-        if notes != row["notes"]:
-            updates.append((notes, row["id"]))
+        stored_notes = _encode_notes(row["notes"], row["id"] in simulated_ids)
+        if stored_notes != row["notes"]:
+            updates.append((stored_notes, row["id"]))
     db.executemany("UPDATE records SET notes = ? WHERE id = ?", updates)
+
+
+def _upgrade_database(db, schema_version, had_records, had_metadata):
+    if had_records:
+        columns = {column["name"] for column in db.execute("PRAGMA table_info(records)")}
+        has_source = "source" in columns
+        if schema_version == 0 or has_source or had_metadata:
+            # Move simulated labels into Notes before removing their old storage.
+            _migrate_notes(db, has_source, had_metadata)
+        if has_source:
+            db.execute("ALTER TABLE records DROP COLUMN source")
+        if "mood" not in columns:
+            db.execute("ALTER TABLE records ADD COLUMN mood TEXT NOT NULL DEFAULT ''")
+    if had_metadata:
+        db.execute("DROP TABLE metadata")
+
+
+def _insert_starter_records(db):
+    moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(SIMULATED_COUNTS))
+    db.executemany(
+        """INSERT INTO records (date, time, destination, cars, notes, mood)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        ((*row, SIMULATED_TAG, mood) for row, mood in zip(SIMULATED_COUNTS, moods)),
+    )
 
 
 def open_database(path):
@@ -117,29 +142,19 @@ def open_database(path):
     db.row_factory = sqlite3.Row
     try:
         with db:
+            # Setting up the database is one transaction, including any sample records.
             db.execute("BEGIN IMMEDIATE")
-            version = db.execute("PRAGMA user_version").fetchone()[0]
+            schema_version = db.execute("PRAGMA user_version").fetchone()[0]
             had_records = _has_table(db, "records")
-            has_metadata = _has_table(db, "metadata")
+            had_metadata = _has_table(db, "metadata")
+
+            # Check table existence before CREATE so empty existing databases stay empty.
+            is_new = schema_version == 0 and not had_records and not had_metadata
             db.execute(SCHEMA)
-            columns = {column["name"] for column in db.execute("PRAGMA table_info(records)")}
-            has_source = "source" in columns
-            if had_records and (version == 0 or has_source or has_metadata):
-                _migrate_notes(db, has_source, has_metadata)
-            if has_source:
-                db.execute("ALTER TABLE records DROP COLUMN source")
-            if "mood" not in columns:
-                db.execute("ALTER TABLE records ADD COLUMN mood TEXT NOT NULL DEFAULT ''")
-            if has_metadata:
-                db.execute("DROP TABLE metadata")
-            if not had_records and not has_metadata and version == 0:
-                moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(SIMULATED_COUNTS))
-                db.executemany(
-                    """INSERT INTO records (date, time, destination, cars, notes, mood)
-                       VALUES (?, ?, ?, ?, ?, ?)""",
-                    ((*row, SIMULATED_TAG, mood) for row, mood in zip(SIMULATED_COUNTS, moods)),
-                )
-            if version == 0:
+            _upgrade_database(db, schema_version, had_records, had_metadata)
+            if is_new:
+                _insert_starter_records(db)
+            if schema_version == 0:
                 db.execute("PRAGMA user_version = 1")
     except sqlite3.Error:
         db.close()

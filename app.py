@@ -36,31 +36,35 @@ COLUMNS = {
 
 
 def destination_averages(frame):
-    means = frame.groupby("destination")["cars"].agg(
-        lambda counts: Fraction(sum(int(count) for count in counts), len(counts))
-    )
-    return means.reindex(DESTINATIONS)
+    averages = {}
+    for destination, car_counts in frame.groupby("destination")["cars"]:
+        total_cars = sum(int(count) for count in car_counts)
+        # Keep the averages exact when deciding whether the routes tie.
+        averages[destination] = Fraction(total_cars, len(car_counts))
+    return pd.Series(averages, dtype=object).reindex(DESTINATIONS)
 
 
 def summarize(records):
     columns = ["id", "date", "time", "destination", "cars", "notes"]
     frame = pd.DataFrame.from_records([dict(row) for row in records], columns=columns)
-    cars = frame["cars"]
-    means = destination_averages(frame)
-    available = means.dropna()
-    highest = available[available == available.max()].index
-    winner = "Tie" if len(highest) > 1 else next(iter(highest), "—")
+    car_counts = frame["cars"]
+    total_cars = sum(int(count) for count in car_counts)
+    averages = destination_averages(frame)
+    available_averages = averages.dropna()
+    busiest_destinations = available_averages[available_averages == available_averages.max()].index
+    busiest = "Tie" if len(busiest_destinations) > 1 else next(iter(busiest_destinations), "—")
+    has_records = not frame.empty
 
     stats = {
         "Total observations": str(len(frame)),
-        "Total cars": f"{sum(int(count) for count in cars):,}",
-        "Average per trip": f"{cars.mean():.1f}" if not frame.empty else "—",
-        "Average for Lidl": f"{float(means['Lidl']):.1f}" if pd.notna(means['Lidl']) else "—",
-        "Average for Centra": f"{float(means['Centra']):.1f}" if pd.notna(means['Centra']) else "—",
-        "Minimum": f"{cars.min():,}" if not frame.empty else "—",
-        "Maximum": f"{cars.max():,}" if not frame.empty else "—",
-        "Standard deviation": f"{(cars - cars.min()).std(ddof=0):.1f}" if not frame.empty else "—",
-        "Highest average": winner,
+        "Total cars": f"{total_cars:,}",
+        "Average per trip": f"{car_counts.mean():.1f}" if has_records else "—",
+        "Average for Lidl": f"{float(averages['Lidl']):.1f}" if pd.notna(averages['Lidl']) else "—",
+        "Average for Centra": f"{float(averages['Centra']):.1f}" if pd.notna(averages['Centra']) else "—",
+        "Minimum": f"{car_counts.min():,}" if has_records else "—",
+        "Maximum": f"{car_counts.max():,}" if has_records else "—",
+        "Standard deviation": f"{(car_counts - car_counts.min()).std(ddof=0):.1f}" if has_records else "—",
+        "Highest average": busiest,
     }
     return stats, frame
 
@@ -90,25 +94,34 @@ def draw_charts(figure, frame):
                               ha="center", fontsize=8)
     destinations.set_ylim(bottom=0)
 
-    ordered = frame.sort_values(["date", "time", "id"])
-    times = [datetime.fromisoformat(f"{day}T{time}") for day, time in zip(ordered["date"], ordered["time"])]
-    timeline.plot(times, ordered["cars"], marker="o", markersize=3)
-    first, last = times[0], times[-1]
-    ticks = [first] if first == last else [first, first + (last - first) / 2, last]
-    timeline.set_xticks(ticks, [time.strftime("%d %b %Y\n%H:%M") for time in ticks], fontsize=8)
+    walks_by_time = frame.sort_values(["date", "time", "id"])
+    timestamps = [
+        datetime.fromisoformat(f"{day}T{time}")
+        for day, time in zip(walks_by_time["date"], walks_by_time["time"])
+    ]
+    timeline.plot(timestamps, walks_by_time["cars"], marker="o", markersize=3)
+    first_walk, last_walk = timestamps[0], timestamps[-1]
+    middle_of_period = first_walk + (last_walk - first_walk) / 2
+    ticks = [first_walk] if first_walk == last_walk else [first_walk, middle_of_period, last_walk]
+    tick_labels = [timestamp.strftime("%d %b %Y\n%H:%M") for timestamp in ticks]
+    timeline.set_xticks(ticks, tick_labels, fontsize=8)
     timeline.yaxis.set_major_locator(MaxNLocator(integer=True))
 
-    cars = frame["cars"]
-    minimum = int(cars.min())
-    span = int(cars.max()) - minimum
-    bins = [value - 0.5 for value in range(span + 2)] if span < 10 else 10
-    distribution.hist((cars - minimum).astype(float), bins=bins, edgecolor="white")
+    car_counts = frame["cars"]
+    minimum = int(car_counts.min())
+    count_range = int(car_counts.max()) - minimum
+    bins = [value - 0.5 for value in range(count_range + 2)] if count_range < 10 else 10
+    # Plot offsets so nearby large counts stay distinct.
+    count_offsets = (car_counts - minimum).astype(float)
+    distribution.hist(count_offsets, bins=bins, edgecolor="white")
     distribution.xaxis.set_major_locator(MaxNLocator(integer=True))
     distribution.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{minimum + int(value):,}"))
     distribution.yaxis.set_major_locator(MaxNLocator(integer=True))
 
 
 class WalkTracker:
+    """Manage the walk form, records table and statistics view."""
+
     def __init__(self, root, database):
         self.root = root
         self.database = database
@@ -128,6 +141,11 @@ class WalkTracker:
         self.refresh()
 
     def build_records_tab(self, tab):
+        self.build_form(tab)
+        self.build_record_buttons(tab)
+        self.build_table(tab)
+
+    def build_form(self, tab):
         form_frame = ttk.Frame(tab)
         form_frame.pack(fill="x", pady=(0, 10))
         fields = (
@@ -152,6 +170,7 @@ class WalkTracker:
         ttk.Label(form_frame, text="Notes (optional)").grid(row=2, column=0, sticky="w", pady=(9, 3))
         ttk.Entry(form_frame, textvariable=self.form["notes"]).grid(row=3, column=0, columnspan=len(fields), sticky="ew")
 
+    def build_record_buttons(self, tab):
         actions = ttk.Frame(tab)
         actions.pack(fill="x", pady=(0, 10))
         self.add_button = ttk.Button(actions, text="Add Record", command=self.save_record)
@@ -165,6 +184,7 @@ class WalkTracker:
                        self.delete_all_button, self.clear_button, self.export_button):
             button.pack(side="left", padx=(0, 6))
 
+    def build_table(self, tab):
         table_frame = ttk.Frame(tab)
         table_frame.pack(fill="both", expand=True)
         self.table = ttk.Treeview(table_frame, columns=tuple(COLUMNS), show="headings", selectmode="browse")
@@ -182,8 +202,8 @@ class WalkTracker:
         statistics = ttk.Frame(tab)
         statistics.pack(fill="x", pady=(0, 8))
         self.statistics = {}
-        initial, _ = summarize([])
-        for position, label in enumerate(initial):
+        initial_stats, _ = summarize([])
+        for position, label in enumerate(initial_stats):
             row, column = divmod(position, 3)
             statistics.columnconfigure(column, weight=1)
             value = tk.StringVar()
@@ -195,6 +215,7 @@ class WalkTracker:
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
     def refresh(self, message=""):
+        """Reload both tabs after a change to the database."""
         rows = fetch_records(self.database)
         self.records = {str(row["id"]): row for row in rows}
         self.table.delete(*self.table.get_children())
@@ -232,9 +253,8 @@ class WalkTracker:
         self.form["date"].set(now.strftime("%Y-%m-%d"))
         self.form["time"].set(now.strftime("%H:%M"))
         self.form["destination"].set(DESTINATIONS[0])
-        self.form["cars"].set("")
-        self.form["notes"].set("")
-        self.form["mood"].set("")
+        for name in ("cars", "notes", "mood"):
+            self.form[name].set("")
         self.select_record()
         self.cars_entry.focus_set()
 
@@ -243,7 +263,14 @@ class WalkTracker:
         if edit and selected is None:
             return
         try:
-            record = validate_record(*(field.get() for field in self.form.values()))
+            record = validate_record(
+                date_text=self.form["date"].get(),
+                time_text=self.form["time"].get(),
+                destination=self.form["destination"].get(),
+                cars_text=self.form["cars"].get(),
+                notes=self.form["notes"].get(),
+                mood=self.form["mood"].get(),
+            )
             if edit:
                 edit_record(self.database, selected["id"], record)
             else:
