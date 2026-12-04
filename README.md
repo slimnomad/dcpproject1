@@ -31,7 +31,7 @@ python3 app.py
 
 In **Records**, choose a destination, enter the car count and click **Add Record**. The date and time start at the current local time and can be changed. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons ask for confirmation.
 
-The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows and identifies the simulated walks in the export.
+The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows and marks simulated walks in the Notes field.
 
 ## Screenshots
 
@@ -55,16 +55,15 @@ working on project
 
 The first run adds 41 simulated walks across about four weeks. SQLite records that this setup has run. Deleting all records leaves an empty database when reopened. Editing a starter row keeps its `Simulated` label.
 
-This SQLite query compares the two routes using the counts added in the app.
+This SQLite query compares the two routes using the saved counts.
 
 ```sql
 SELECT destination, COUNT(*) AS walks, AVG(cars) AS average_cars
 FROM records
-WHERE source = 'Observed'
 GROUP BY destination
 ORDER BY average_cars DESC;
 ```
 
 ## Findings and collection
 
-The starter rows let you try the table, charts and export. Findings from actual walks and collection photos can be added after collecting observations. For the assignment, start each walk from the same place where possible, record counts as you collect them, and use the `Observed` rows from the CSV export for your collection log.
+The starter rows let you try the table, charts and export. Findings from actual walks and collection photos can be added after collecting observations. For the assignment, start each walk from the same place where possible, record counts as you collect them, and use the rows from your own walks for your collection log.

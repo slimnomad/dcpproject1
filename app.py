@@ -41,7 +41,7 @@ def destination_averages(frame):
 
 
 def summarize(records):
-    columns = ["id", "date", "time", "destination", "cars", "notes", "source"]
+    columns = ["id", "date", "time", "destination", "cars", "notes"]
     frame = pd.DataFrame.from_records([dict(row) for row in records], columns=columns)
     cars = frame["cars"]
     means = destination_averages(frame)
@@ -204,7 +204,7 @@ class WalkTracker:
         draw_charts(self.figure, frame)
         self.canvas.draw_idle()
 
-        simulated = sum(row["source"] == "Simulated" for row in rows)
+        simulated = sum(row["simulated"] for row in rows)
         count = f"{len(rows)} records ({simulated} simulated)" if rows else "No observations yet."
         self.status.set(f"{message}  {count}" if message else count)
 

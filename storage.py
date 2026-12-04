@@ -5,7 +5,7 @@ import sqlite3
 from datetime import date, time
 
 DESTINATIONS = ("Lidl", "Centra")
-CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes", "source")
+CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes")
 MAX_CARS = 2**63 - 1
 
 SCHEMA = """
@@ -15,8 +15,7 @@ CREATE TABLE IF NOT EXISTS records (
     time TEXT NOT NULL,
     destination TEXT NOT NULL CHECK (destination IN ('Lidl', 'Centra')),
     cars INTEGER NOT NULL CHECK (typeof(cars) = 'integer' AND cars >= 0),
-    notes TEXT NOT NULL DEFAULT '',
-    source TEXT NOT NULL CHECK (source IN ('Simulated', 'Observed'))
+    notes TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS metadata (
     key TEXT PRIMARY KEY,
@@ -73,16 +72,25 @@ def open_database(path):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     try:
-        db.executescript(SCHEMA)
         with db:
-            # The marker and starter rows commit together. Clearing records leaves the marker intact.
-            marker = db.execute("INSERT OR IGNORE INTO metadata VALUES ('starter_records', '1')")
-            if marker.rowcount:
-                db.executemany(
-                    """INSERT INTO records (date, time, destination, cars, source)
-                       VALUES (?, ?, ?, ?, 'Simulated')""",
-                    SIMULATED_COUNTS,
+            db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
+            legacy = any(column["name"] == "source" for column in db.execute("PRAGMA table_info(records)"))
+            if legacy:
+                db.execute("DELETE FROM metadata WHERE key GLOB 'simulated:*'")
+                db.execute(
+                    """INSERT INTO metadata (key, value)
+                       SELECT 'simulated:' || id, '1' FROM records WHERE source = 'Simulated'"""
                 )
+                db.execute("ALTER TABLE records DROP COLUMN source")
+
+            marker = db.execute("INSERT OR IGNORE INTO metadata VALUES ('starter_records', '1')")
+            if marker.rowcount and not legacy:
+                for record in SIMULATED_COUNTS:
+                    result = db.execute(
+                        "INSERT INTO records (date, time, destination, cars) VALUES (?, ?, ?, ?)",
+                        record,
+                    )
+                    db.execute("INSERT INTO metadata VALUES (?, '1')", (f"simulated:{result.lastrowid}",))
     except sqlite3.Error:
         db.close()
         raise
@@ -114,14 +122,19 @@ def validate_record(date_text, time_text, destination, cars_text, notes):
 
 
 def fetch_records(db):
-    return db.execute("SELECT * FROM records ORDER BY date DESC, time DESC, id DESC").fetchall()
+    return db.execute(
+        """SELECT records.*, EXISTS (
+               SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
+           ) AS simulated
+           FROM records ORDER BY date DESC, time DESC, id DESC"""
+    ).fetchall()
 
 
 def add_record(db, record):
     with db:
         result = db.execute(
-            """INSERT INTO records (date, time, destination, cars, notes, source)
-               VALUES (?, ?, ?, ?, ?, 'Observed')""",
+            """INSERT INTO records (date, time, destination, cars, notes)
+               VALUES (?, ?, ?, ?, ?)""",
             record,
         )
     return result.lastrowid
@@ -143,15 +156,21 @@ def delete_record(db, record_id):
         result = db.execute("DELETE FROM records WHERE id = ?", (record_id,))
         if result.rowcount == 0:
             raise ValueError("That record no longer exists.")
+        db.execute("DELETE FROM metadata WHERE key = 'simulated:' || CAST(? AS INTEGER)", (record_id,))
 
 
 def delete_all_records(db):
     with db:
         db.execute("DELETE FROM records")
+        db.execute("DELETE FROM metadata WHERE key GLOB 'simulated:*'")
 
 
 def export_csv(path, rows):
     with open(path, "w", encoding="utf-8", newline="") as output:
         writer = csv.writer(output)
         writer.writerow(CSV_FIELDS)
-        writer.writerows(tuple(row[field] for field in CSV_FIELDS) for row in rows)
+        for row in rows:
+            fields = [row[field] for field in CSV_FIELDS]
+            if row["simulated"]:
+                fields[-1] = f"Simulated walk. {row['notes']}" if row["notes"] else "Simulated walk."
+            writer.writerow(fields)
