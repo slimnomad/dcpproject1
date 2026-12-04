@@ -73,3 +73,8 @@ ORDER BY average_cars DESC;
 ## Findings and collection
 
 The starter rows let you try the table, charts and export. Findings from actual walks and collection photos can (in actual operation) be added after collecting remarks. For the assignment, start each walk from the same place where possible, record counts as you collect them, and use the rows from your own walks for your collection log, in real-world scenarios.
+
+
+## What I learned
+
+Though I can have bad mood when I go to centra or lidl, my mood is getting better once I'm in the shop
