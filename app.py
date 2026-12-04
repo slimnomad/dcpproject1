@@ -284,7 +284,7 @@ class WalkTracker:
 
 def main():
     root = tk.Tk()
-    root.title("Car Counts on Walks")
+    root.title("Lidl and Centra Walks")
     root.geometry("980x650")
     root.minsize(870, 540)
     try:

@@ -1,4 +1,4 @@
-# Car Counts on Walks
+# Lidl and Centra Walks
 
 A small desktop app for recording how many cars pass while walking to Lidl or Centra. [Data Centric Programming 2026 assignment brief](https://github.com/skooter500/dcp26-assignment/blob/main/dataset_assignment.md)
 
@@ -37,11 +37,11 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ### Records
 
-![Tkinter form and five-column table of simulated walks](images/records-table.png)
+![Lidl and Centra Walks form and records table](images/lidl-centra-records.png)
 
 ### Statistics
 
-![Car counts from the 41 simulated walks, shown as a bar chart, line chart and histogram](images/statistics.png)
+![Car counts from the 41 simulated walks, shown as a bar chart, line chart and histogram](images/lidl-centra-statistics.png)
 
 ## How it works
 
