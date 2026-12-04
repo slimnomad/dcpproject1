@@ -1,16 +1,16 @@
 # Lidl and Centra Walks
 
-A small desktop app for recording how many cars pass while walking to Lidl or Centra. [Data Centric Programming 2026 assignment brief](https://github.com/skooter500/dcp26-assignment/blob/main/dataset_assignment.md)
+A small desktop app for logging how many cars pass while walking to Lidl or Centra. [Data Centric Programming 2026 assignment brief](https://github.com/skooter500/dcp26-assignment/blob/main/dataset_assignment.md)
 
 ## Questions
 
-1. Which destination has more cars per walk on average?
+1. On average?, which destination has more cars per walk.
 2. How do the counts vary from one walk to the next?
-3. What range of car counts is most common?
+3. What range of car counts is usually most typical?
 
 ## Data dictionary
 
-One row is one walk. Record the date and time you set off, the destination and the number of cars you see along the way.
+How about this, one row is one walk. Indeed, record the date and time you set off, the destination and the number of cars you see along the way, in real-world scenarios.
 
 | Field | What it records |
 | --- | --- |
@@ -30,9 +30,9 @@ python3 -m pip install -r requirements.txt
 python3 app.py
 ```
 
-In **Records**, choose a destination, enter the car count and click **Add Record**. You can also enter a mood and a note. The date and time start at the current local time and can be changed. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons ask for confirmation.
+In **Records**, choose a destination, enter the car count and click **Add Record**, so on top of that you can (to a meaningful extent) enter a mood and a note, on the whole. And thus, the date and time are starting at the current local time and can (to some degree) be changed, in actual application. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons are asking for confirmation.
 
-The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows and marks simulated walks in the Notes field.
+**Export CSV** Across all saved walks, saves all rows and marks simulated walks in the Notes field. So, standard deviation is calculated, in many respects. Indeed, bluntly, the figures and three charts for the saved rows are shown by the **Statistics** tab, broadly speaking.
 
 ## Screenshots
 
@@ -56,11 +56,11 @@ working more
 
 ## How it works
 
-`app.py` runs the Tkinter window, calculates statistics with pandas and draws the charts with Matplotlib. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. The database sits beside the app and keeps the records between runs.
+`app.py` runs the Tkinter window, finds statistics with pandas and draws the charts with Matplotlib, and `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV, to a significant degree. Indeed, the database sits beside the app and keeps the entries between runs.
 
-The first run adds 41 simulated walks across about four weeks with example moods. SQLite records that this setup has run. Deleting all records leaves an empty database when reopened. Editing a starter row keeps its `Simulated` label.
+Across about four weeks, the first run adds 41 simulated walks with example moods, in real-world scenarios. Indeed, SQLite is recording that this setup has run. Editing a starter row keeps its `Simulated` label, and yet, then again, and deleting all entries leaves an empty database when reopened, broadly speaking.
 
-This SQLite query compares the two routes using the saved counts.
+The SQLite query is comparing the two routes employing the saved counts.
 
 ```sql
 SELECT destination, COUNT(*) AS walks, AVG(cars) AS average_cars
@@ -71,4 +71,4 @@ ORDER BY average_cars DESC;
 
 ## Findings and collection
 
-The starter rows let you try the table, charts and export. Findings from actual walks and collection photos can be added after collecting observations. For the assignment, start each walk from the same place where possible, record counts as you collect them, and use the rows from your own walks for your collection log.
+The starter rows let you try the table, charts and export. Findings from actual walks and collection photos can (in actual operation) be added after collecting remarks. For the assignment, start each walk from the same place where possible, record counts as you collect them, and use the rows from your own walks for your collection log, in real-world scenarios.
