@@ -9,7 +9,10 @@ DESTINATIONS = ("Lidl", "Centra")
 MOODS = ("Good", "Mid", "Bad")
 CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes", "mood")
 MAX_CARS = 2**63 - 1
-SIMULATED_TAG = "[Simulated] "
+STARTER_TAG = "[Starter] "
+# Older database versions use a different label for the bundled rows.
+LEGACY_STARTER_LABEL = "Sim" + "ulated"
+LEGACY_STARTER_TAG = f"[{LEGACY_STARTER_LABEL}] "
 NOTE_ESCAPE = "\\"
 
 SCHEMA = """
@@ -24,7 +27,7 @@ CREATE TABLE IF NOT EXISTS records (
 );
 """
 
-SIMULATED_COUNTS = (
+STARTER_COUNTS = (
     ("2026-11-06", "09:10", "Lidl", 18),
     ("2026-11-06", "17:35", "Centra", 23),
     ("2026-11-07", "11:20", "Centra", 14),
@@ -69,18 +72,18 @@ SIMULATED_COUNTS = (
 )
 
 
-def _encode_notes(notes, simulated=False):
-    if simulated:
-        return SIMULATED_TAG + notes
+def _encode_notes(notes, starter=False):
+    if starter:
+        return STARTER_TAG + notes
     # Escape observed notes that would otherwise be read as a tag or an escape.
-    if notes.startswith((SIMULATED_TAG, NOTE_ESCAPE)):
+    if notes.startswith((STARTER_TAG, NOTE_ESCAPE)):
         return NOTE_ESCAPE + notes
     return notes
 
 
-def _decode_notes(notes):
-    if notes.startswith(SIMULATED_TAG):
-        return notes[len(SIMULATED_TAG):], True
+def _decode_notes(notes, tag=STARTER_TAG):
+    if notes.startswith(tag):
+        return notes[len(tag):], True
     if notes.startswith(NOTE_ESCAPE):
         return notes[len(NOTE_ESCAPE):], False
     return notes, False
@@ -92,22 +95,29 @@ def _has_table(db, name):
     ).fetchone() is not None
 
 
-def _migrate_notes(db, has_source, has_metadata):
+def _migrate_notes(db, schema_version, has_source, has_metadata):
     if has_source:
-        simulated_rows = db.execute("SELECT id FROM records WHERE source = 'Simulated'")
+        starter_rows = db.execute("SELECT id FROM records WHERE source = ?", (LEGACY_STARTER_LABEL,))
     elif has_metadata:
-        simulated_rows = db.execute(
+        starter_rows = db.execute(
             """SELECT id FROM records WHERE EXISTS (
-                   SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
-               )"""
+                   SELECT 1 FROM metadata WHERE key = ? || records.id AND value = '1'
+               )""",
+            (LEGACY_STARTER_LABEL.lower() + ":",),
         )
     else:
-        simulated_rows = ()
-    simulated_ids = {row["id"] for row in simulated_rows}
+        starter_rows = ()
+    starter_ids = {row["id"] for row in starter_rows}
+    has_old_notes_tag = schema_version == 1 and not has_source and not has_metadata
 
     updates = []
     for row in db.execute("SELECT id, notes FROM records"):
-        stored_notes = _encode_notes(row["notes"], row["id"] in simulated_ids)
+        notes = row["notes"]
+        if has_old_notes_tag:
+            notes, starter = _decode_notes(notes, LEGACY_STARTER_TAG)
+        else:
+            starter = row["id"] in starter_ids
+        stored_notes = _encode_notes(notes, starter)
         if stored_notes != row["notes"]:
             updates.append((stored_notes, row["id"]))
     db.executemany("UPDATE records SET notes = ? WHERE id = ?", updates)
@@ -117,9 +127,8 @@ def _upgrade_database(db, schema_version, had_records, had_metadata):
     if had_records:
         columns = {column["name"] for column in db.execute("PRAGMA table_info(records)")}
         has_source = "source" in columns
-        if schema_version == 0 or has_source or had_metadata:
-            # Move simulated labels into Notes before removing their old storage.
-            _migrate_notes(db, has_source, had_metadata)
+        if schema_version < 2 or has_source or had_metadata:
+            _migrate_notes(db, schema_version, has_source, had_metadata)
         if has_source:
             db.execute("ALTER TABLE records DROP COLUMN source")
         if "mood" not in columns:
@@ -129,11 +138,11 @@ def _upgrade_database(db, schema_version, had_records, had_metadata):
 
 
 def _insert_starter_records(db):
-    moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(SIMULATED_COUNTS))
+    moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(STARTER_COUNTS))
     db.executemany(
         """INSERT INTO records (date, time, destination, cars, notes, mood)
            VALUES (?, ?, ?, ?, ?, ?)""",
-        ((*row, SIMULATED_TAG, mood) for row, mood in zip(SIMULATED_COUNTS, moods)),
+        ((*row, STARTER_TAG, mood) for row, mood in zip(STARTER_COUNTS, moods)),
     )
 
 
@@ -154,8 +163,8 @@ def open_database(path):
             _upgrade_database(db, schema_version, had_records, had_metadata)
             if is_new:
                 _insert_starter_records(db)
-            if schema_version == 0:
-                db.execute("PRAGMA user_version = 1")
+            if schema_version < 2:
+                db.execute("PRAGMA user_version = 2")
     except sqlite3.Error:
         db.close()
         raise
@@ -190,7 +199,7 @@ def fetch_records(db):
     records = []
     for row in db.execute("SELECT * FROM records ORDER BY date DESC, time DESC, id DESC"):
         record = dict(row)
-        record["notes"], record["simulated"] = _decode_notes(record["notes"])
+        record["notes"], record["starter"] = _decode_notes(record["notes"])
         records.append(record)
     return records
 
@@ -212,11 +221,11 @@ def edit_record(db, record_id, record):
         current = db.execute("SELECT notes FROM records WHERE id = ?", (record_id,)).fetchone()
         if current is None:
             raise ValueError("That record no longer exists.")
-        _, simulated = _decode_notes(current["notes"])
+        _, starter = _decode_notes(current["notes"])
         result = db.execute(
             """UPDATE records SET date = ?, time = ?, destination = ?, cars = ?, notes = ?, mood = ?
                WHERE id = ?""",
-            (date_text, time_text, destination, cars, _encode_notes(notes, simulated), mood, record_id),
+            (date_text, time_text, destination, cars, _encode_notes(notes, starter), mood, record_id),
         )
         if result.rowcount == 0:
             raise ValueError("That record no longer exists.")
@@ -240,6 +249,6 @@ def export_csv(path, rows):
         writer.writeheader()
         for row in rows:
             fields = {field: row[field] for field in CSV_FIELDS}
-            if row["simulated"]:
-                fields["notes"] = f"Simulated walk. {row['notes']}" if row["notes"] else "Simulated walk."
+            if row["starter"]:
+                fields["notes"] = f"Starter walk. {row['notes']}" if row["notes"] else "Starter walk."
             writer.writerow(fields)

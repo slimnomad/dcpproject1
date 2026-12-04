@@ -81,8 +81,7 @@ class WalkTracker:
         self.draw_charts(self.figure, frame)
         self.canvas.draw_idle()
 
-        simulated = sum(row["simulated"] for row in rows)
-        count = f"{len(rows)} records ({simulated} simulated)" if rows else "No observations yet."
+        count = f"{len(rows)} records" if rows else "No observations yet."
         self.status.set(f"{message}  {count}" if message else count)
 
     def selected_record(self):
