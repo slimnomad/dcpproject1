@@ -171,18 +171,28 @@ class WalkTracker:
         ttk.Entry(form_frame, textvariable=self.form["notes"]).grid(row=3, column=0, columnspan=len(fields), sticky="ew")
 
     def build_record_buttons(self, tab):
-        actions = ttk.Frame(tab)
-        actions.pack(fill="x", pady=(0, 10))
-        self.add_button = ttk.Button(actions, text="Add Record", command=self.save_record)
-        self.edit_button = ttk.Button(actions, text="Edit Record", command=lambda: self.save_record(edit=True))
-        self.delete_button = ttk.Button(actions, text="Delete Record", command=self.delete_records)
-        self.delete_all_button = ttk.Button(actions, text="Delete All Records",
-                                            command=lambda: self.delete_records(delete_all=True))
-        self.clear_button = ttk.Button(actions, text="Clear Fields", command=self.clear_fields)
-        self.export_button = ttk.Button(actions, text="Export CSV", command=self.export_records)
-        for button in (self.add_button, self.edit_button, self.delete_button,
-                       self.delete_all_button, self.clear_button, self.export_button):
-            button.pack(side="left", padx=(0, 6))
+        button_row = ttk.Frame(tab)
+        button_row.pack(fill="x", pady=(0, 10))
+
+        self.add_button = ttk.Button(button_row, text="Add Record", command=self.save_record)
+        self.add_button.grid(row=0, column=0, padx=(0, 6))
+
+        self.edit_button = ttk.Button(button_row, text="Edit Record", command=lambda: self.save_record(edit=True))
+        self.edit_button.grid(row=0, column=1, padx=(0, 6))
+
+        self.delete_button = ttk.Button(button_row, text="Delete Record", command=self.delete_records)
+        self.delete_button.grid(row=0, column=2, padx=(0, 6))
+
+        self.delete_all_button = ttk.Button(
+            button_row, text="Delete All Records", command=lambda: self.delete_records(delete_all=True)
+        )
+        self.delete_all_button.grid(row=0, column=3, padx=(0, 6))
+
+        self.clear_button = ttk.Button(button_row, text="Clear Fields", command=self.clear_fields)
+        self.clear_button.grid(row=0, column=4, padx=(0, 6))
+
+        self.export_button = ttk.Button(button_row, text="Export CSV", command=self.export_records)
+        self.export_button.grid(row=0, column=5, padx=(0, 6))
 
     def build_table(self, tab):
         table_frame = ttk.Frame(tab)
