@@ -75,8 +75,6 @@ The demo averages about 8 road users per minute at either junction and about 4 p
 - [Python documentation for Tkinter](https://docs.python.org/3/library/tkinter.html) and [SQLite](https://docs.python.org/3/library/sqlite3.html)
 - [pandas documentation](https://pandas.pydata.org/docs/) and [Matplotlib documentation](https://matplotlib.org/stable/users/index.html)
 
-I used an AI coding assistant for parts of the code and this README.
-
 ## What I am most proud of in the assignment
 
 The count form is the part I’d show first. You can save a count, see it in the table and open a chart from the same window.
