@@ -3,8 +3,10 @@
 import csv
 import sqlite3
 from datetime import date, time
+from random import Random
 
 DESTINATIONS = ("Lidl", "Centra")
+MOODS = ("Good", "Mid", "Bad")
 CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes", "mood")
 MAX_CARS = 2**63 - 1
 
@@ -95,6 +97,19 @@ def open_database(path):
                         record,
                     )
                     db.execute("INSERT INTO metadata VALUES (?, '1')", (f"simulated:{result.lastrowid}",))
+
+            mood_marker = db.execute("INSERT OR IGNORE INTO metadata VALUES ('starter_moods', '1')")
+            if mood_marker.rowcount:
+                blank_rows = db.execute(
+                    """SELECT id FROM records WHERE mood = '' AND EXISTS (
+                           SELECT 1 FROM metadata WHERE key = 'simulated:' || records.id AND value = '1'
+                       ) ORDER BY id"""
+                ).fetchall()
+                moods = Random(42).choices(MOODS, weights=(5, 3, 2), k=len(blank_rows))
+                db.executemany(
+                    "UPDATE records SET mood = ? WHERE id = ?",
+                    ((mood, row["id"]) for mood, row in zip(moods, blank_rows)),
+                )
     except sqlite3.Error:
         db.close()
         raise

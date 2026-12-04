@@ -12,6 +12,7 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 from storage import (
     DESTINATIONS,
+    MOODS,
     add_record,
     delete_all_records,
     delete_record,
@@ -141,6 +142,8 @@ class WalkTracker:
             if name == "destination":
                 field = ttk.Combobox(form_frame, textvariable=self.form[name], values=DESTINATIONS,
                                      width=width, state="readonly")
+            elif name == "mood":
+                field = ttk.Combobox(form_frame, textvariable=self.form[name], values=MOODS, width=width)
             else:
                 field = ttk.Entry(form_frame, textvariable=self.form[name], width=width)
             field.grid(row=1, column=column, sticky="w", padx=(0, 16), pady=(3, 0))

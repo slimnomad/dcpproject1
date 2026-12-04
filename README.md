@@ -19,7 +19,7 @@ One row is one walk. Record the date and time you set off, the destination and t
 | Destination | Lidl or Centra |
 | Cars | The number of cars seen, as a whole number of zero or more |
 | Notes | Optional details such as roadworks or a change to the route |
-| Mood | Optional note about how you felt on the walk |
+| Mood | Optional. Choose Good, Mid or Bad, or type your own |
 
 ## Run the app
 
@@ -38,7 +38,7 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ### Records
 
-![Lidl and Centra Walks form and records table, including Mood](images/lidl-centra-mood-records.png)
+![Lidl and Centra Walks form and records table showing example moods](images/lidl-centra-mood-options.png)
 
 ### Statistics
 
@@ -58,7 +58,7 @@ working more
 
 `app.py` runs the Tkinter window, calculates statistics with pandas and draws the charts with Matplotlib. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. The database sits beside the app and keeps the records between runs.
 
-The first run adds 41 simulated walks across about four weeks. SQLite records that this setup has run. Deleting all records leaves an empty database when reopened. Editing a starter row keeps its `Simulated` label.
+The first run adds 41 simulated walks across about four weeks with example moods. SQLite records that this setup has run. Deleting all records leaves an empty database when reopened. Editing a starter row keeps its `Simulated` label.
 
 This SQLite query compares the two routes using the saved counts.
 
