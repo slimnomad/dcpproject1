@@ -43,6 +43,12 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ![Car counts from the 41 simulated walks, shown as a bar chart, line chart and histogram](images/lidl-centra-statistics.png)
 
+## Project photo
+
+![Working at a table with laptops](images/working-on-project.png)
+
+working on project
+
 ## How it works
 
 `app.py` runs the Tkinter window, calculates statistics with pandas and draws the charts with Matplotlib. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. The database sits beside the app and keeps the records between runs.
