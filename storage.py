@@ -5,7 +5,7 @@ import sqlite3
 from datetime import date, time
 
 DESTINATIONS = ("Lidl", "Centra")
-CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes")
+CSV_FIELDS = ("id", "date", "time", "destination", "cars", "notes", "mood")
 MAX_CARS = 2**63 - 1
 
 SCHEMA = """
@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS records (
     time TEXT NOT NULL,
     destination TEXT NOT NULL CHECK (destination IN ('Lidl', 'Centra')),
     cars INTEGER NOT NULL CHECK (typeof(cars) = 'integer' AND cars >= 0),
-    notes TEXT NOT NULL DEFAULT ''
+    notes TEXT NOT NULL DEFAULT '',
+    mood TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS metadata (
     key TEXT PRIMARY KEY,
@@ -74,7 +75,8 @@ def open_database(path):
     try:
         with db:
             db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
-            legacy = any(column["name"] == "source" for column in db.execute("PRAGMA table_info(records)"))
+            columns = {column["name"] for column in db.execute("PRAGMA table_info(records)")}
+            legacy = "source" in columns
             if legacy:
                 db.execute("DELETE FROM metadata WHERE key GLOB 'simulated:*'")
                 db.execute(
@@ -82,6 +84,8 @@ def open_database(path):
                        SELECT 'simulated:' || id, '1' FROM records WHERE source = 'Simulated'"""
                 )
                 db.execute("ALTER TABLE records DROP COLUMN source")
+            if "mood" not in columns:
+                db.execute("ALTER TABLE records ADD COLUMN mood TEXT NOT NULL DEFAULT ''")
 
             marker = db.execute("INSERT OR IGNORE INTO metadata VALUES ('starter_records', '1')")
             if marker.rowcount and not legacy:
@@ -97,7 +101,7 @@ def open_database(path):
     return db
 
 
-def validate_record(date_text, time_text, destination, cars_text, notes):
+def validate_record(date_text, time_text, destination, cars_text, notes, mood=""):
     try:
         if date.fromisoformat(date_text).isoformat() != date_text:
             raise ValueError
@@ -118,7 +122,7 @@ def validate_record(date_text, time_text, destination, cars_text, notes):
     digits = count_text.lstrip("0") or "0"
     if len(digits) > 19 or int(digits) > MAX_CARS:
         raise ValueError(f"The car count cannot exceed {MAX_CARS:,}.")
-    return date_text, time_text, destination, int(digits), notes.strip()
+    return date_text, time_text, destination, int(digits), notes.strip(), mood.strip()
 
 
 def fetch_records(db):
@@ -133,8 +137,8 @@ def fetch_records(db):
 def add_record(db, record):
     with db:
         result = db.execute(
-            """INSERT INTO records (date, time, destination, cars, notes)
-               VALUES (?, ?, ?, ?, ?)""",
+            """INSERT INTO records (date, time, destination, cars, notes, mood)
+               VALUES (?, ?, ?, ?, ?, ?)""",
             record,
         )
     return result.lastrowid
@@ -143,7 +147,7 @@ def add_record(db, record):
 def edit_record(db, record_id, record):
     with db:
         result = db.execute(
-            """UPDATE records SET date = ?, time = ?, destination = ?, cars = ?, notes = ?
+            """UPDATE records SET date = ?, time = ?, destination = ?, cars = ?, notes = ?, mood = ?
                WHERE id = ?""",
             (*record, record_id),
         )
@@ -167,10 +171,10 @@ def delete_all_records(db):
 
 def export_csv(path, rows):
     with open(path, "w", encoding="utf-8", newline="") as output:
-        writer = csv.writer(output)
-        writer.writerow(CSV_FIELDS)
+        writer = csv.DictWriter(output, fieldnames=CSV_FIELDS)
+        writer.writeheader()
         for row in rows:
-            fields = [row[field] for field in CSV_FIELDS]
+            fields = {field: row[field] for field in CSV_FIELDS}
             if row["simulated"]:
-                fields[-1] = f"Simulated walk. {row['notes']}" if row["notes"] else "Simulated walk."
+                fields["notes"] = f"Simulated walk. {row['notes']}" if row["notes"] else "Simulated walk."
             writer.writerow(fields)

@@ -29,7 +29,8 @@ COLUMNS = {
     "time": ("Time", 70),
     "destination": ("Destination", 110),
     "cars": ("Cars", 70),
-    "notes": ("Notes", 335),
+    "notes": ("Notes", 280),
+    "mood": ("Mood", 120),
 }
 
 
@@ -110,7 +111,7 @@ class WalkTracker:
     def __init__(self, root, database):
         self.root = root
         self.database = database
-        self.form = {name: tk.StringVar() for name in ("date", "time", "destination", "cars", "notes")}
+        self.form = {name: tk.StringVar() for name in COLUMNS}
         self.status = tk.StringVar()
         self.records = {}
 
@@ -133,6 +134,7 @@ class WalkTracker:
             ("time", "Time (HH:MM)", 10),
             ("destination", "Destination", 13),
             ("cars", "Cars observed", 13),
+            ("mood", "Mood (optional)", 15),
         )
         for column, (name, label, width) in enumerate(fields):
             ttk.Label(form_frame, text=label).grid(row=0, column=column, sticky="w", padx=(0, 16))
@@ -145,7 +147,7 @@ class WalkTracker:
             if name == "cars":
                 self.cars_entry = field
         ttk.Label(form_frame, text="Notes (optional)").grid(row=2, column=0, sticky="w", pady=(9, 3))
-        ttk.Entry(form_frame, textvariable=self.form["notes"]).grid(row=3, column=0, columnspan=4, sticky="ew")
+        ttk.Entry(form_frame, textvariable=self.form["notes"]).grid(row=3, column=0, columnspan=len(fields), sticky="ew")
 
         actions = ttk.Frame(tab)
         actions.pack(fill="x", pady=(0, 10))
@@ -229,6 +231,7 @@ class WalkTracker:
         self.form["destination"].set(DESTINATIONS[0])
         self.form["cars"].set("")
         self.form["notes"].set("")
+        self.form["mood"].set("")
         self.select_record()
         self.cars_entry.focus_set()
 

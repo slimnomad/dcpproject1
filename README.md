@@ -19,6 +19,7 @@ One row is one walk. Record the date and time you set off, the destination and t
 | Destination | Lidl or Centra |
 | Cars | The number of cars seen, as a whole number of zero or more |
 | Notes | Optional details such as roadworks or a change to the route |
+| Mood | Optional note about how you felt on the walk |
 
 ## Run the app
 
@@ -29,7 +30,7 @@ python3 -m pip install -r requirements.txt
 python3 app.py
 ```
 
-In **Records**, choose a destination, enter the car count and click **Add Record**. The date and time start at the current local time and can be changed. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons ask for confirmation.
+In **Records**, choose a destination, enter the car count and click **Add Record**. You can also enter a mood and a note. The date and time start at the current local time and can be changed. Select a row to load it into the form, then click **Edit Record** to save changes. Use **Clear Fields** to begin another entry. Both delete buttons ask for confirmation.
 
 The **Statistics** tab shows the figures and three charts for the saved rows. Standard deviation is calculated across all saved walks. **Export CSV** saves all rows and marks simulated walks in the Notes field.
 
@@ -37,7 +38,7 @@ The **Statistics** tab shows the figures and three charts for the saved rows. St
 
 ### Records
 
-![Lidl and Centra Walks form and records table](images/lidl-centra-records.png)
+![Lidl and Centra Walks form and records table, including Mood](images/lidl-centra-mood-records.png)
 
 ### Statistics
 
