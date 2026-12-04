@@ -57,7 +57,7 @@ working more
 
 ## How it works
 
-`app.py` creates the buttons and connects them to their actions. `tracker.py` runs the Tkinter window, finds statistics with pandas and draws the charts with Matplotlib. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. Indeed, the database sits beside the app and keeps the entries between runs.
+`app.py` lays out the Tkinter window, connects the buttons to their actions and draws the charts with Matplotlib. `tracker.py` handles record actions and calculates the statistics with pandas. `storage.py` checks input, saves changes to `car_counts.sqlite3` and exports the CSV. Indeed, the database sits beside the app and keeps the entries between runs.
 
 Across about four weeks, the first run adds 41 simulated walks with example moods, in real-world scenarios. SQLite uses its database version to remember that setup has run. Editing a starter row keeps its simulated label in the database and CSV export, and deleting all entries leaves an empty database when reopened.
 
